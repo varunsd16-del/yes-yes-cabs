@@ -1,0 +1,1131 @@
+---
+import Hero from '../components/Hero.astro';
+import BookingForm from '../components/BookingForm.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getImage, Picture } from 'astro:assets';
+
+import imgSrirangam from '../assets/images/locations/srirangam-temple-trichy-taxi.webp';
+import imgHeroMain from '../assets/images/hero/yesyescabs-taxi-booking-service-trichy.webp';
+import imgHeroAirport from '../assets/images/hero/yesyescabs-airport-taxi-service-trichy.webp';
+import imgHeroMalakottai from '../assets/images/hero/yesyescabs-rockfort-temple-tour-trichy.webp';
+
+import imgSedan from '../assets/images/vehicles/yesyescabs-premium-sedan-taxi-car.webp';
+import imgSUV from '../assets/images/vehicles/yesyescabs-spacious-suv-taxi-service.webp';
+import imgInnova from '../assets/images/vehicles/yesyescabs-toyota-innova-crysta-taxi.webp';
+import imgTempo from '../assets/images/vehicles/yesyescabs-tempo-traveller-rental-trichy.webp';
+
+import imgKeezhperumpallam from '../assets/images/packages/keezhperumpallam-kethu-temple-tour-from-trichy.webp';
+import imgRockfort from '../assets/images/packages/trichy-rockfort-temple-sightseeing-tour.webp';
+import imgRameshwaram from '../assets/images/packages/rameshwaram-temple-spiritual-tour-from-trichy.webp';
+import imgOoty from '../assets/images/packages/ooty-hill-station-tour-from-trichy.webp';
+
+const heroImagesRaw = [imgHeroMain, imgHeroMalakottai, imgHeroAirport];
+
+const heroImagesDesktop = await Promise.all(
+  heroImagesRaw.map(src => getImage({
+    src,
+    format: 'webp',
+    widths: [640, 960, 1280, 1600, 1920],
+    sizes: "100vw",
+    quality: 80
+  }))
+);
+
+// heroImagesDesktop already includes multiple widths [640, 960, 1280, 1600, 1920]
+// so we don't need a separate mobile set unless we have different crops.
+
+const heroContents = [
+  {
+    title: "<span class='accent'>Your Journey,</span> <br />Our Priority.",
+    subtitle: "Reliable, comfortable and safe rides anytime, anywhere."
+  },
+  {
+    title: "<span class='accent'>Explore Trichy's</span> <br />Heritage.",
+    subtitle: "Premium local sightseeing and temple tours at fixed fares."
+  },
+  {
+    title: "<span class='accent'>Airport Taxi,</span> <br />On Time.",
+    subtitle: "24/7 airport pickups and drops with live flight tracking."
+  }
+];
+
+const preloadedHero = {
+  src: heroImagesDesktop[0].src,
+  srcset: heroImagesDesktop[0].srcSet.attribute,
+  sizes: "100vw"
+};
+
+const waLink        = `https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20book%20a%20cab`;
+
+const services = [
+  { icon:'OUT', name:'Outstation cabs',   desc:'Chennai, Bangalore, Madurai & more. One way & round trip available.', pill:'From ₹12/km',        href:'/packages' },
+  { icon:'AIR', name:'Airport taxi',       desc:'Trichy airport pickup & drop. Fixed fare. Driver waits if flight delayed.', pill:'Fixed fares',    href:'/packages' },
+  { icon:'LOC', name:'Local city rides',   desc:'Within Trichy city. Point to point or hourly hire. AC cabs always.', pill:'4hr / 8hr packages', href:'/packages' },
+  { icon:'COR', name:'Corporate cabs',     desc:'Monthly contracts for businesses. Employee transport & billing support.', pill:'Monthly plans',  href:'/packages' },
+];
+
+const routes = [
+  { from:'Trichy', to:'Chennai',     km:330, hrs:'5.5',  href:'/routes/trichy-to-chennai'     },
+  { from:'Trichy', to:'Madurai',     km:140, hrs:'2.5',  href:'/routes/trichy-to-madurai'     },
+  { from:'Trichy', to:'Bangalore',   km:480, hrs:'8',  href:'/routes/trichy-to-bangalore'   },
+  { from:'Trichy', to:'Coimbatore',  km:215, hrs:'4',  href:'/routes/trichy-to-coimbatore'  },
+  { from:'Trichy', to:'Pondicherry', km:200, hrs:'3.5',  href:'/routes/trichy-to-pondicherry' },
+  { from:'Trichy', to:'Ooty',        km:260, hrs:'5',  href:'/routes/trichy-to-ooty'        },
+];
+
+const fleet = [
+  { 
+    name:'Sedan',           
+    rate:'₹12/km', 
+    img:imgSedan,  
+    tagLine: 'A Complete Business Class Ride',
+    features: ['Deep Cleaned', 'GPS Tracked', 'Music System']
+  },
+  { 
+    name:'SUV / Ertiga',    
+    rate:'₹15/km', 
+    img:imgSUV,    
+    tagLine: 'Pure Comfort for Family Trips',
+    features: ['6 Seater', 'Luggage Space', 'AC']
+  },
+  { 
+    name:'Toyota Innova',   
+    rate:'₹18/km', 
+    img:imgInnova, 
+    tagLine: 'Premium Space & Smooth Travel',
+    features: ['7 Seater', 'Premium Comfort', 'Entertainment']
+  },
+  { 
+    name:'Tempo Traveller', 
+    rate:'₹22/km', 
+    img:imgTempo,  
+    tagLine: 'The Ultimate Group Tour Ride',
+    features: ['12 Seater', 'Push Back Seats', 'Party Speaker']
+  },
+];
+
+const whyUs = [
+  { title:'100% Safe Rides', desc:'GPS-tracked vehicles with professional, background-verified drivers.', icon:'shield' },
+  { title:'24/7 Availability', desc:"Midnight airport drop or early morning tour, we're always ready.", icon:'clock' },
+  { title:'Transparent Fares', desc:'No surge pricing or hidden fees. Pay exactly what was quoted.', icon:'tag' },
+  { title:'AC Fleet Only', desc:'Travel in comfort with perfectly maintained air-conditioning.', icon:'wind' },
+  { title:'On-Time Pickup', desc:'We value your time. Our drivers arrive 5 mins before schedule.', icon:'map-pin' },
+  { title:'Quick Booking', desc:'Confirm your ride in 60 seconds via WhatsApp or Call.', icon:'phone' },
+];
+const reviews = [
+  { name:'Ramesh Kumar',    init:'RK', stars:5, city:'Trichy → Chennai',  text:'Excellent service! Arrived exactly on time (actually 5 mins early) for my early morning trip. Driver was very professional and the car was spotless. Fixed fare as promised. Highly recommend!' },
+  { name:'Priya Meenakshi', init:'PM', stars:5, city:'Rameswaram temple tour', text:'Booked Innova for our family temple trip. The driver was very patient and knew all the temple timings perfectly. Traveling with kids was stress-free. Very reliable service!' },
+  { name:'Suresh Babu',     init:'SB', stars:5, city:'Trichy Airport pickup',    text:'Best airport taxi in Trichy. I was worried about my flight delay at 3 AM, but the driver was waiting with a smile. Safe driving and honest pricing. My fixed choice now.' },
+];
+
+const faqItems = [
+  { q:'How do I book a cab in Trichy with YES YES Cabs?', a:'Simply fill the booking form on our website and click "Book via WhatsApp". Your complete booking details are sent to our WhatsApp. We confirm within 5 minutes and assign your driver.' },
+  { q:'I need a taxi for Trichy airport right now. Can you send one?', a:'Yes! We provide immediate 24/7 dispatch for Trichy Airport. Call our cab near me contact number at +91 98941 44500 and we will assign a driver instantly.' },
+  { q:'How much is a taxi from Trichy to Thanjavur?', a:'The distance is ~60km. In a Sedan, the fare starts at ₹12/km. We provide transparent pricing including tolls and driver batta so there are no surprises.' },
+  { q:'Do you offer 24 hour cab service in Trichy?',     a:'Yes! YES YES Cabs operates 24 hours a day, 7 days a week including all holidays. You can book airport rides at 2am or 4am without any extra charge.' },
+];
+
+const seoTitle    = 'Best Taxi in Trichy (₹12/km) – 24/7 Cab Service & Airport Taxi Booking';
+const seoDesc     = "Looking for the best taxi in Trichy? YES YES Cabs offers reliable 24/7 cab service in Trichy starting at just ₹12/km. Book airport taxi, outstation cabs, and local rides in Tiruchirappalli with clean AC cars and professional drivers.";
+const seoKeywords = 'taxi in Trichy, cab service in Trichy, cabs in Trichy, Trichy cabs, best cabs in Trichy, Trichy airport taxi fare, outstation cab from Trichy';
+---
+
+<BaseLayout 
+  title={seoTitle} 
+  description={seoDesc} 
+  keywords={seoKeywords} 
+  canonical="/" 
+  preloadImage={preloadedHero}
+  type="website"
+  ogImageAlt="Elite taxi service in Trichy - Reliable airport drops, outstation cabs, and local cab booking with Yes Yes Cabs"
+>
+
+<Hero
+  desktopHeroes={heroImagesDesktop}
+  heroContents={heroContents}
+  waLink={waLink}
+/>
+
+<BookingForm />
+
+<div class="stats-bar">
+  <div class="container stats-inner">
+    <div class="stat"><strong>1,200+</strong><span>Rides completed</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><strong>4.9 ★</strong><span>Google rating</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><strong>24/7</strong><span>Always available</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><strong>8+</strong><span>Years Experience</span></div>
+  </div>
+</div>
+<section class="section bg-white" aria-labelledby="fleet-heading">
+  <div class="container">
+    <div class="fleet-grid">
+      {fleet.map(f => (
+        <div class="fleet-card-premium">
+          <div class="fleet-header">
+            <h3 class="fleet-title">{f.name}</h3>
+            <p class="fleet-subtitle">{f.tagLine}</p>
+          </div>
+          
+          <div class="fleet-img-box">
+             <Picture src={f.img} alt={`${f.name} cab service in Trichy`} class="fleet-img-p" width={400} height={250} quality={100} formats={['avif', 'webp']} widths={[400, 800]} sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 25vw" decoding="async" loading="lazy" />
+          </div>
+
+          <div class="fleet-pricing">
+            <span class="price-label">Starting from</span>
+            <span class="price-value">{f.rate}</span>
+          </div>
+
+          <div class="fleet-features-row">
+            {f.features.map(feat => (
+              <span class="fleet-feat">{feat}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<section class="section" aria-labelledby="services-heading">
+  <div class="container">
+    
+    <p class="tag">Our services</p>
+    
+    <h2 class="sec-title" id="services-heading">
+      Everything you need in one place
+    </h2>
+    
+    <p class="sec-sub">
+      YES YES Cabs provides reliable taxi services in Trichy including airport taxi,
+      outstation trips, local rides and corporate cab services.
+    </p>
+
+   <div class="svc-showcase">
+  <div class="svc-item">
+    <div class="svc-icon-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h12"/></svg>
+    </div>
+    <div class="svc-content">
+      <h3>Outstation cabs</h3>
+      <p>One way & round trip to Chennai, Bangalore, Madurai, Coimbatore, Pondicherry, Ooty & 20+ cities. Sedan ₹12/km, Innova ₹18/km. Driver & AC included.</p>
+    </div>
+  </div>
+  <div class="svc-item">
+    <div class="svc-icon-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="svc-content">
+      <h3>Trichy airport taxi</h3>
+      <p>Pickup & drop at Tiruchirappalli Airport (TRZ). Flight tracked live — driver waits if delayed. Available at 3am, 4am, 5am with no extra charge.</p>
+    </div>
+  </div>
+  <div class="svc-item">
+    <div class="svc-icon-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    </div>
+    <div class="svc-content">
+      <h3>Local city rides</h3>
+      <p>Point-to-point rides anywhere in Trichy. Hospital visits, railway station, bus stand, temple visits, shopping. AC cab, verified driver, 24/7.</p>
+    </div>
+  </div>
+  <div class="svc-item">
+    <div class="svc-icon-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+    </div>
+    <div class="svc-content">
+      <h3>Corporate cabs</h3>
+      <p>Monthly contracts for businesses. Employee pickup & drop, client transfers, billing support. Reliable, punctual, professional drivers.</p>
+    </div>
+  </div>
+  <div class="svc-item">
+    <div class="svc-icon-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    </div>
+    <div class="svc-content">
+      <h3>Tempo traveller — group tours</h3>
+      <p>12 seater - AC AC tempo travellers for temple tours, pilgrimages & family group trips. Rameswaram, Madurai, Kumbakonam, Navagraha circuits from Trichy.</p>
+    </div>
+  </div>
+  <div class="svc-item">
+    <div class="svc-icon-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="svc-content">
+      <h3>Tour packages</h3>
+      <p>Curated tours to Ooty, Kodaikanal, Munnar, Rameswaram, Madurai, Kanyakumari & more. AC cab + driver + flexible itinerary included.</p>
+    </div>
+  </div>
+</div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section bg-white" aria-labelledby="packages-heading">
+  <div class="container">
+    <p class="tag">Tour packages</p>
+    <h2 class="sec-title" id="packages-heading">Popular tour packages from Trichy</h2>
+    <p class="sec-sub">Temple circuits, pilgrimage tours & sightseeing packages. AC cab included.</p>
+    
+    <div class="pkg-grid">
+      <a href="/packages#navagraha" class="pkg-card card">
+        <div class="pkg-img-wrap">
+          <Picture 
+            src={imgKeezhperumpallam} 
+            alt="Navagraha Temples Tour Package from Trichy - Yes Yes Cabs" 
+            class="pkg-img" 
+            width={600} 
+            height={400} 
+            quality={100} 
+            formats={['avif', 'webp']} 
+            widths={[400, 800, 1200, 1600]}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            decoding="async"
+            loading="lazy" 
+            placeholder="blur"
+            style={{ aspectRatio: '3 / 2' }}
+          />
+          <div class="pkg-img-overlay"></div>
+          <div class="pkg-badge-overlay">2 days · 9 temples</div>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-name">Navagraha temples tour</h3>
+          <p class="pkg-desc">Visit all 9 Navagraha temples across Tamil Nadu. Suryanar, Thingalur, Vaitheeswaran, Thirunageswaram & more.</p>
+          <div class="pkg-meta"><span class="pill">~500 km circuit</span><span class="pill">Tempo available</span></div>
+        </div>
+      </a>
+
+<a href="/packages#trichy" class="pkg-card card">
+  <div class="pkg-img-wrap">
+    <Picture 
+      src={imgRockfort} 
+      alt="Trichy City Sightseeing Rockfort Temple Cab Service - Yes Yes Cabs" 
+      class="pkg-img" 
+      width={600} 
+      height={400} 
+      quality={80} 
+      formats={['avif', 'webp']} 
+      widths={[400, 800, 1200]}
+      sizes="(max-width: 768px) 100vw, 50vw"
+      decoding="async"
+      loading="lazy" 
+      placeholder="blur"
+      style="aspect-ratio: 3 / 2;"  /* 👈 15% is slightly lower than 'top' */
+    />
+    <div class="pkg-img-overlay"></div>
+    <div class="pkg-badge-overlay">1 day · Trichy</div>
+  </div>
+  <div class="pkg-body">
+    <h3 class="pkg-name">Trichy city sightseeing</h3>
+    <p class="pkg-desc">Rock Fort Temple, Srirangam, Jambukeswarar, Samayapuram — the top temples & landmarks of Trichy in one day.</p>
+    <div class="pkg-meta"><span class="pill">~60 km</span><span class="pill">Family favourite</span></div>
+  </div>
+</a>
+
+<a href="/packages#rameswaram" class="pkg-card card">
+  <div class="pkg-img-wrap">
+    <Picture 
+      src={imgRameshwaram} 
+      alt="Rameswaram Pilgrimage Tour from Trichy by Cab - Yes Yes Cabs" 
+      class="pkg-img" 
+      width={600} 
+      height={400} 
+      quality={80} 
+      formats={['avif', 'webp']} 
+      widths={[400, 800, 1200]}
+      sizes="(max-width: 768px) 100vw, 50vw"
+      decoding="async"
+      loading="lazy"
+      placeholder="blur"
+      style="aspect-ratio: 3 / 2;"  /* 👈 THIS PUSHES THE IMAGE VIEW DOWN */
+    />
+    <div class="pkg-img-overlay"></div>
+    <div class="pkg-badge-overlay">1–2 days · Pilgrimage</div>
+  </div>
+  <div class="pkg-body">
+    <h3 class="pkg-name">Rameswaram pilgrimage</h3>
+    <p class="pkg-desc">Ramanathaswamy Temple, Agnitheertham, Dhanushkodi ruins, Pamban Bridge. The complete Rameswaram circuit.</p>
+    <div class="pkg-meta"><span class="pill">220 km from Trichy</span><span class="pill">Most booked</span></div>
+  </div>
+</a>
+
+      <a href="/packages#hillstations" class="pkg-card card">
+        <div class="pkg-img-wrap">
+          <Picture 
+            src={imgOoty} 
+            alt="Ooty Hill Station Cab Package from Trichy - Yes Yes Cabs" 
+            class="pkg-img" 
+            width={600} 
+            height={400} 
+            quality={100} 
+            formats={['avif', 'webp']} 
+            widths={[400, 800, 1200, 1600]}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            decoding="async"
+            loading="lazy" 
+            placeholder="blur"
+            style={{ aspectRatio: '3 / 2' }}
+          />
+          <div class="pkg-img-overlay"></div>
+          <div class="pkg-badge-overlay">Ooty · Kodai · Munnar</div>
+        </div>
+        <div class="pkg-body">
+          <h3 class="pkg-name">Hill station tours</h3>
+          <p class="pkg-desc">Ooty, Kodaikanal, Munnar, Valparai, Yercaud — all within a comfortable drive from Trichy. AC cab with driver.</p>
+          <div class="pkg-meta"><span class="pill">5 hill stations</span></div>
+        </div>
+      </a>
+    </div>
+    
+    <div style="text-align:center;margin-top:24px;">
+      <a href="/packages" class="btn-primary">View all tour packages →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" aria-labelledby="how-heading">
+  <div class="container text-center">
+    <p class="tag">How it works</p>
+    <h2 class="sec-title" id="how-heading">Book in 3 simple steps</h2>
+    <div class="steps-grid">
+      <div class="step-card card">
+        <div class="step-num">1</div>
+        <h3>Fill the form</h3>
+        <p>Enter your pickup location, destination, date, time and car type in the booking form above.</p>
+      </div>
+      <div class="step-arrow" aria-hidden="true">→</div>
+      <div class="step-card card">
+        <div class="step-num">2</div>
+        <h3>Send to WhatsApp</h3>
+        <p>Click "Preview" then "Confirm on WhatsApp". Your full booking details open in WhatsApp automatically.</p>
+      </div>
+      <div class="step-arrow" aria-hidden="true">→</div>
+      <div class="step-card card">
+        <div class="step-num">3</div>
+        <h3>We confirm in 5 min</h3>
+        <p>We reply with driver name, vehicle number and contact. Driver arrives before your scheduled time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="routes-heading">
+  <div class="container">
+    <p class="tag">Popular routes</p>
+    <h2 class="sec-title" id="routes-heading">Where are you headed?</h2>
+    <p class="sec-sub">Sedan ₹12/km · SUV ₹15/km · Innova ₹18/km · Tempo ₹22/km</p>
+    <div class="routes-grid">
+      {routes.map(r => (
+        <a href={r.href} class="route-row" aria-label={`Taxi from ${r.from} to ${r.to}`}>
+          <div class="route-cities">
+            <strong>Taxi from {r.from} to {r.to}</strong>
+            <span>{r.km} km · ~{r.hrs} hrs travel time</span>
+          </div>
+          
+          <div class="route-arrow">→</div>
+        </a>
+      ))}
+    </div>
+    <div style="text-align:center;margin-top:20px;">
+      <a href="/routes" class="btn-primary">View all routes</a>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="section why-section" id="why-us">
+  <div class="container relative z-10">
+    <div class="why-header">
+      <p class="tag-gold">The YES YES Cabs Promise</p>
+      <h2 class="why-title">Why we are Trichy's <span>Most Trusted Cab Service</span></h2>
+    </div>
+
+    <div class="why-grid">
+      {whyUs.map(w => (
+        <div class="why-card">
+          <div class="why-icon-box">
+             {/* Dynamic Icon SVG based on the icon name in data */}
+             {w.icon === 'shield' && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>}
+             {w.icon === 'clock' && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>}
+             {w.icon === 'tag' && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>}
+             {w.icon === 'wind' && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2"/><path d="M12.59 19.41A2 2 0 1 0 14 16H2"/><path d="M15.59 12.41A2 2 0 1 1 17 10H2"/></svg>}
+             {w.icon === 'map-pin' && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>}
+             {w.icon === 'phone' && <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.07 9.81 19.79 19.79 0 0 1 2.18 2h3a2 2 0 0 1 2 1.72 12.05 12.05 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.05 12.05 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>}
+          </div>
+          <div class="why-info">
+            <h3>{w.title}</h3>
+            <p>{w.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+<section class="section" aria-labelledby="reviews-heading">
+  <div class="container">
+    <p class="tag">Customer reviews</p>
+    <h2 class="sec-title" id="reviews-heading">What Trichy says about us</h2>
+    <div class="reviews-header">
+      <div class="rating-block">
+        <div class="rating-score">4.9</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">120+ Google reviews</div>
+      </div>
+      <Picture src={imgHeroMain} alt="Happy customers of YES YES Cabs Trichy cab service" class="reviews-img" loading="lazy" width={400} height={300} formats={['avif', 'webp']} quality={100} decoding="async" placeholder="blur" style={{ aspectRatio: '4 / 3' }} />
+    </div>
+    <div class="reviews-grid">
+      {reviews.map(r => (
+        <div class="review-card card" itemscope itemtype="https://schema.org/Review">
+          <div class="review-top">
+            <div class="review-av">{r.init}</div>
+            <div>
+              <strong itemprop="author">{r.name}</strong>
+              <div class="review-route">{r.city}</div>
+            </div>
+            <div class="review-stars" aria-label={`${r.stars} stars`}>{'★'.repeat(r.stars)}</div>
+          </div>
+          <p itemprop="reviewBody">{r.text}</p>
+          <meta itemprop="ratingValue" content={String(r.stars)} />
+        </div>
+      ))}
+    </div>
+    <div style="text-align:center;margin-top:20px;">
+      <a href="https://g.page/r/YOUR_GOOGLE_PLACE_ID/review" target="_blank" rel="noopener" class="btn-primary">
+        Leave a review on Google ★
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Pillar Blog Link -->
+<section class="section" style="background: #fdf2f2; border-top: 1px solid #fee2e2; border-bottom: 1px solid #fee2e2;">
+  <div class="container" style="display: flex; align-items: center; gap: 40px; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 300px;">
+      <p class="tag" style="background: #c0161c; color: white;">Expert Travel Guide</p>
+      <h2 style="font-size: 32px; font-weight: 800; color: #111; margin-top: 16px;">The Ultimate Guide to Taxi & Cab Services in Trichy (2026)</h2>
+      <p style="font-size: 16px; color: #444; margin: 16px 0 24px; line-height: 1.6;">
+        Planning a trip to Trichy or need a quick airport drop? Read our comprehensive guide on <strong>taxi in Trichy</strong>, featuring the latest fare charts, top routes, and local travel secrets from the experts at YES YES Cabs.
+      </p>
+      <a href="/blog/taxi-in-trichy" class="btn-primary" style="display: inline-block;">Read the Full Guide</a>
+    </div>
+    <div style="flex: 1; min-width: 300px; display: flex; justify-content: center;">
+      <div style="background: white; border: 1px solid #fee2e2; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(192,22,28,0.05);">
+        <h4 style="color: #c0161c; font-weight: 800; margin-bottom: 12px;">Top Search Insights:</h4>
+        <ul style="list-style: none; padding: 0; font-size: 14px; color: #555;">
+          <li style="margin-bottom: 8px; border-bottom: 1px solid #eee; padding-bottom: 8px;">✅ Fixed Fares vs Metered Taxis</li>
+          <li style="margin-bottom: 8px; border-bottom: 1px solid #eee; padding-bottom: 8px;">✅ 24/7 Airport Pickup Secrets</li>
+          <li style="margin-bottom: 8px; border-bottom: 1px solid #eee; padding-bottom: 8px;">✅ Navagraha Temple Route Map</li>
+          <li>✅ Best Time to Book for Srirangam</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section bg-white" aria-labelledby="faq-heading">
+  <div class="container faq-wrap">
+    <p class="tag">FAQ</p>
+    <h2 class="sec-title" id="faq-heading">Frequently asked questions</h2>
+    <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
+      {faqItems.map((item, i) => (
+        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <button class="faq-q" id={`faq-${i}`} aria-expanded="false" aria-controls={`faq-a-${i}`}>
+            <span itemprop="name">{item.q}</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-${i}`} hidden
+            itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">{item.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div style="text-align:center;margin-top:20px;">
+      <a href="/faq" class="btn-primary">View all FAQs</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-strip" aria-label="Book your cab now">
+  <div class="cta-bg">
+    <Picture src={imgSrirangam} alt="" aria-hidden="true" class="cta-bg-img" loading="lazy" width={1400} height={500} formats={['avif', 'webp']} quality={100} decoding="async" placeholder="blur" style={{ aspectRatio: '14 / 5' }} />
+    <div class="cta-bg-overlay"></div>
+  </div>
+  <div class="container cta-inner">
+    <div class="cta-text">
+      <h2>Ready to book your trip?</h2>
+      <p>Confirm your booking in <span style="color:var(--yellow,#ffe066)">under 60 seconds</span> · No advance payment.</p>
+    </div>
+    <div class="cta-btns">
+      <a href={waLink} class="btn-wa" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.096.54 4.07 1.486 5.788L0 24l6.395-1.467A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.724.854.87-3.638-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+        WhatsApp booking
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="google-float" aria-hidden="true">
+  <div class="gf-stars">★★★★★</div>
+  <div class="gf-text">4.9/5 Google Rating</div>
+</div>
+
+</BaseLayout>
+
+<style>
+/* ════════════════════════════════════
+   HERO — premium background image
+════════════════════════════════════ */
+
+
+.google-float {
+  position: fixed;
+  left: 20px;
+  bottom: 28px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 999;
+}
+.gf-stars { color: #fabb05; font-size: 14px; letter-spacing: 1px; }
+.gf-text { font-size: 11px; font-weight: 700; color: #444; }
+
+@media (max-width: 768px) {
+  .google-float { display: none; } /* Hide on mobile to keep it clean */
+}
+
+
+/* ════════════════════════════════════
+   STATS BAR
+════════════════════════════════════ */
+.stats-bar { 
+  background: #fff; 
+  border-bottom: 0.5px solid var(--border,#e8e8e8); 
+  padding-top: 30px; 
+  padding-bottom: 30px;
+}
+.stats-inner { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  flex-wrap: wrap;
+  gap: 20px 0;
+}
+.stat { flex: 1; text-align: center; }
+.stat strong { display: block; font-family: var(--font-head); font-size: var(--fs-lg); font-weight: 800; color: var(--red); }
+.stat span { font-family: var(--font-body); font-size: var(--fs-xs); color: var(--gray); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-divider { width: 0.5px; height: 30px; background: var(--border,#e8e8e8); flex-shrink: 0; }
+
+/* ════════════════════════════════════
+   SERVICES — with images
+════════════════════════════════════ */
+.svc-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0;
+  border: 0.5px solid var(--border, #e8e8e8);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.svc-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  border-bottom: 0.5px solid var(--border, #e8e8e8);
+  border-right: 0.5px solid var(--border, #e8e8e8);
+  background: #fff;
+  transition: background 0.15s;
+}
+.svc-item:hover { background: #fef9f9; }
+.svc-item:nth-child(even) { border-right: none; }
+.svc-item:nth-last-child(-n+2) { border-bottom: none; }
+.svc-icon-box {
+  width: 44px; height: 44px; border-radius: 11px;
+  background: #fef2f2; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.svc-content h3 {
+  font-family: var(--font-head);
+  font-size: var(--fs-base); font-weight: 700;
+  color: var(--dark); margin-bottom: 5px;
+}
+.svc-content p {
+  font-size: 12px; color: var(--gray, #6b7280); line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .svc-showcase { grid-template-columns: 1fr; }
+  .svc-item { border-right: none; }
+  .svc-item:nth-last-child(-n+2) { border-bottom: 0.5px solid var(--border, #e8e8e8); }
+  .svc-item:last-child { border-bottom: none; }
+}
+/* ── HOW IT WORKS ──────────────────────────────────── */
+.text-center .tag, .text-center .sec-title { margin-inline: auto; }
+.steps-grid { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 0; margin-top: 8px; }
+.step-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 20px; }
+.step-num { width: 44px; height: 44px; border-radius: 50%; background: #c0161c; color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.step-card h3 { font-size: 14px; font-weight: 600; color: var(--dark,#1a1a1a); margin-bottom: 8px; width: 100%; }
+.step-card p { font-size: 12px; color: var(--gray,#6b7280); line-height: 1.65; max-width: 220px; margin: 0 auto; text-align: center; }
+.step-arrow { font-size: 22px; color: #c0161c; padding: 0 4px; padding-bottom: 28px; }
+
+@media (max-width: 600px) {
+  .steps-grid { grid-template-columns: 1fr; gap: 0; }
+  .step-arrow { display: none; }
+}
+/* ════════════════════════════════════
+   PACKAGES
+════════════════════════════════════ */
+/* ════════════════════════════════════
+   PACKAGES — Corporate Compact Redesign
+════════════════════════════════════ */
+.pkg-grid { 
+  display: grid; 
+  grid-template-columns: repeat(4, minmax(0,1fr)); 
+  gap: 16px; 
+}
+
+.pkg-card { 
+  display: flex; 
+  flex-direction: column; 
+  overflow: hidden; 
+  padding: 0; 
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  text-decoration: none;
+}
+
+.pkg-card:hover { 
+  transform: translateY(-5px); 
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12);
+  border-color: rgba(192, 22, 28, 0.15);
+}
+
+.pkg-img-wrap { 
+  position: relative; 
+  overflow: hidden; 
+}
+
+.pkg-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.pkg-card:hover .pkg-img { transform: scale(1.08); }
+
+.pkg-img-overlay { 
+  position: absolute; 
+  inset: 0; 
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%); 
+}
+
+.pkg-badge-overlay { 
+  position: absolute; 
+  bottom: 12px; 
+  left: 12px; 
+  font-size: 10px; 
+  font-weight: 700; 
+  color: #fff; 
+  background: var(--red); 
+  border-radius: 4px; 
+  padding: 3px 8px;
+  box-shadow: 0 4px 8px rgba(192, 22, 28, 0.2);
+}
+
+.pkg-body { 
+  padding: 16px; 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+}
+
+.pkg-name { 
+  font-size: 15px; 
+  font-weight: 700; 
+  color: var(--dark,#1a1a1a); 
+  margin: 0; 
+  line-height: 1.3;
+}
+
+.pkg-desc { 
+  font-size: 12px; 
+  color: var(--gray,#6b7280); 
+  line-height: 1.5; 
+  flex: 1; 
+  opacity: 0.85;
+}
+
+.pkg-meta { 
+  display: flex; 
+  gap: 6px; 
+  flex-wrap: wrap; 
+  margin-top: 2px; 
+}
+
+.pkg-meta .pill {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1024px) {
+  .pkg-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+@media (max-width: 600px) {
+  .pkg-grid { grid-template-columns: 1fr; }
+  .pkg-img { height: 180px; }
+}
+
+
+
+/* ════════════════════════════════════
+   ROUTES
+════════════════════════════════════ */
+.routes-grid { display: flex; flex-direction: column; gap: 8px; }
+.route-row { background: #fff; border: 0.5px solid var(--border,#e8e8e8); border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; transition: border-color 0.15s, transform 0.15s; }
+.route-row:hover { border-color: #c0161c; transform: translateX(4px); }
+.route-cities { flex: 1; }
+.route-cities strong { display: block; font-size: 13px; font-weight: 600; color: var(--dark,#1a1a1a); }
+.route-cities span { font-size: 11px; color: var(--gray,#6b7280); }
+.route-fare { text-align: right; }
+.route-fare strong { display: block; font-size: 13px; font-weight: 600; color: #c0161c; }
+.route-fare span { font-size: 11px; color: var(--gray,#6b7280); }
+.route-arrow { width: 28px; height: 28px; background: #fef2f2; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #c0161c; flex-shrink: 0; }
+
+/* ════════════════════════════════════
+   FLEET — Mockup-style Redesign
+════════════════════════════════════ */
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.fleet-card-premium {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 32px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.fleet-card-premium:hover {
+  border-color: #c0161c33;
+  box-shadow: 0 15px 40px -10px rgba(192, 22, 28, 0.08);
+  transform: translateY(-5px);
+}
+
+.fleet-header { margin-bottom: 20px; }
+
+.fleet-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.fleet-subtitle {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.4;
+}
+
+.fleet-img-box {
+  width: 100%;
+  margin: 10px 0 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.fleet-img-p {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.fleet-card-premium:hover .fleet-img-p {
+  transform: scale(1.08);
+}
+
+.fleet-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 16px;
+}
+
+.price-label { font-size: 13px; color: #94a3b8; font-weight: 500; }
+.price-value { font-size: 20px; font-weight: 900; color: #c0161c; }
+
+.fleet-features-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fleet-feat {
+  font-size: 11px;
+  font-weight: 700;
+  color: #334155;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .fleet-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .fleet-card-premium { padding: 25px; }
+}
+
+@media (max-width: 600px) {
+  .fleet-grid { grid-template-columns: 1fr; }
+  .fleet-card-premium { height: auto; }
+}
+
+
+/* ════════════════════════════════════
+   WHY US — full bleed image bg
+════════════════════════════════════ */
+.why-section {
+  background: linear-gradient(135deg, #bb1f1fff 0%, #492424ff 100%);
+  padding: 80px 0;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add a subtle decorative pattern in the background for "Premium" feel */
+.why-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.3;
+}
+
+.why-header { text-align: center; margin-bottom: 50px; }
+.tag-gold { 
+  display: inline-block; 
+  color: #ffd84d; 
+  text-transform: uppercase; 
+  font-size: 12px; 
+  font-weight: 700; 
+  letter-spacing: 2px; 
+  margin-bottom: 10px;
+}
+.why-title { font-size: clamp(28px, 4vw, 42px); font-weight: 800; line-height: 1.2; color: #fff; margin-inline: auto; }
+.why-title span { color: #ffd84d; }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.why-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px 24px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.why-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffd84d;
+  transform: translateY(-5px);
+}
+
+.why-icon-box {
+  width: 50px;
+  height: 50px;
+  background: #c0161c;
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(192, 22, 28, 0.3);
+}
+
+.why-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #fff; }
+.why-info p { font-size: 14px; color: rgba(255, 255, 255, 0.7); line-height: 1.6; }
+
+/* 📱 MOBILE OPTIMIZATION (2-Column Grid) */
+@media (max-width: 768px) {
+  .why-section { padding: 60px 0; }
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns makes it much shorter */
+    gap: 12px;
+    justify-items: center;
+  }
+  .why-card {
+    padding: 20px 16px;
+    text-align: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .why-icon-box { width: 40px; height: 40px; }
+  .why-icon-box svg { width: 20px; height: 20px; }
+  .why-info { 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center; 
+    width: 100%; 
+  }
+  .why-info h3 { font-size: 14px; margin-bottom: 6px; text-align: center; width: 100%; }
+  .why-info p { font-size: 11px; line-height: 1.4; margin: 0 auto; text-align: center; }
+}
+
+/* Smallest phones */
+@media (max-width: 380px) {
+  .why-grid { grid-template-columns: 1fr; }
+}
+
+/* ════════════════════════════════════
+   REVIEWS
+════════════════════════════════════ */
+.reviews-header { display: flex; align-items: center; gap: 24px; background: #fef2f2; border: 0.5px solid #fca5a5; border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
+.rating-block { flex-shrink: 0; text-align: center; }
+.rating-score { font-size: 52px; font-weight: 700; color: #c0161c; line-height: 1; font-family: var(--font-head,sans-serif); }
+.rating-stars { font-size: 20px; color: #f59e0b; letter-spacing: 2px; margin: 4px 0; }
+.rating-count { font-size: 12px; color: var(--gray,#6b7280); }
+.reviews-img { width: 140px; height: 90px; object-fit: cover; border-radius: 10px; flex-shrink: 0; margin-left: auto; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.review-card { padding: 16px; }
+.review-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.review-av { width: 36px; height: 36px; border-radius: 50%; background: #fef2f2; color: #9b1010; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.review-top strong { display: block; font-size: 13px; color: var(--dark,#1a1a1a); }
+.review-route { font-size: 10px; color: #c0161c; font-weight: 500; margin-top: 2px; }
+.review-stars { font-size: 12px; color: #f59e0b; margin-left: auto; flex-shrink: 0; }
+.review-card p { font-size: 12px; color: var(--gray,#6b7280); line-height: 1.6; }
+
+/* ════════════════════════════════════
+   FAQ
+════════════════════════════════════ */
+.faq-wrap { max-width: 760px; }
+.faq-list { display: flex; flex-direction: column; }
+.faq-item { border-bottom: 0.5px solid var(--border,#e8e8e8); }
+.faq-item:first-child { border-top: 0.5px solid var(--border,#e8e8e8); }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; background: none; border: none; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--dark,#1a1a1a); text-align: left; gap: 12px; font-family: var(--font-head,sans-serif); }
+.faq-q:hover { color: #c0161c; }
+.faq-icon { flex-shrink: 0; transition: transform 0.2s; color: var(--gray,#6b7280); }
+.faq-q[aria-expanded="true"] .faq-icon { transform: rotate(180deg); }
+.faq-a { padding: 0 0 16px; }
+.faq-a p { font-size: 13px; color: var(--gray,#6b7280); line-height: 1.7; }
+
+/* ════════════════════════════════════
+   CTA STRIP — background image
+════════════════════════════════════ */
+.cta-strip { position: relative; padding: 56px 0; }
+.cta-bg { position: absolute; inset: 0; }
+.cta-bg-img { width: 100%; height: 100%; object-fit: cover; }
+.cta-bg-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(192,22,28,0.97) 0%, rgba(120,10,15,0.95) 50%, rgba(60,5,8,0.92) 100%); }
+.cta-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.cta-strip h2 { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.cta-strip p { font-size: 14px; color: rgba(255,255,255,0.75); }
+.cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-call { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.4); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 24px; border-radius: 50px; transition: background 0.2s; }
+.btn-call:hover { background: rgba(255,255,255,0.28); }
+
+.bg-white { background: #fff; }
+
+/* ════════════════════════════════════
+   ANIMATIONS & UTILITIES
+════════════════════════════════════ */
+
+
+/* ════════════════════════════════════
+   MOBILE VIEW & PERFECT STACKING
+════════════════════════════════════ */
+
+
+  @media (max-width: 768px) {
+  /* Rest of your standard mobile layout fixes */
+  .grid-2 { grid-template-columns: 1fr; }
+  .pkg-grid { grid-template-columns: 1fr; }
+  .reviews-header { flex-direction: column; text-align: center; }
+  .reviews-img { display: none; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .fleet-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cta-inner { flex-direction: column; text-align: center; }
+  .stats-inner { 
+    height: auto; 
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 10px;
+  }
+  .stat-divider { display: none; }
+}
+</style>
+
+
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    const answer   = document.getElementById(btn.getAttribute('aria-controls') || '');
+    btn.setAttribute('aria-expanded', String(!expanded));
+    if (answer) answer.hidden = expanded;
+  });
+});
+</script>

@@ -1,0 +1,426 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Picture } from 'astro:assets';
+import imgHero from '../assets/images/about/team-service.webp';
+
+const phone = '+919894144500';
+const phone2 = '+919943358611';
+const displayPhone = '+91 98941 44500';
+const displayPhone2 = '+91 99433 58611';
+const email = 'yesyestravelstrichy@gmail.com';
+const address = 'No. 123, North Andal Street, Teppakulam, Trichy - 620002';
+const waLink = `https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20book%20a%20cab`;
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "mainEntity": {
+    "@type": "TaxiService",
+    "name": "YES YES Cabs",
+    "telephone": ["+919894144500", "+919943358611"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "North Andal Street, Teppakulam",
+      "addressLocality": "Tiruchirappalli",
+      "addressRegion": "Tamil Nadu",
+      "postalCode": "620002",
+      "addressCountry": "IN"
+    }
+  }
+};
+---
+
+<BaseLayout 
+  title="Contact YES YES Cabs | 24/7 Premium Cab Booking"
+  description="Need assistance? Contact YES YES Cabs for 24/7 premium cab booking in Trichy. Quick support via call or WhatsApp."
+  keywords="contact yes yes cabs, trichy cab number, taxi booking contact"
+  canonical="/contact"
+  schema={contactSchema}
+>
+
+  <!-- ═══════════════════════════════════════
+       CONTACT HERO
+  ═══════════════════════════════════════ -->
+  <div class="faq-hero">
+    <div class="container">
+      <span class="tag">Support Center</span>
+      <h1>Contact YES YES Cabs</h1>
+      <p>We're here to help you <strong>24/7</strong>. Reach out for bookings, feedback, or any travel assistance you need in Trichy.</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       CONTACT MAIN CONTENT
+  ═══════════════════════════════════════ -->
+  <section class="section section--main">
+    <div class="wrap">
+      <div class="c-main-grid">
+        
+        <!-- LEFT: FORM -->
+        <div class="c-form-wrap">
+          <div class="c-section-header">
+            <h2 class="c-section-title">Send us a message</h2>
+            <p class="c-section-sub">Fill out the form below and we'll get back to you.</p>
+          </div>
+
+          <form class="c-form" id="contactForm">
+            <div class="c-form-row">
+              <div class="c-form-group">
+                <label>Full Name *</label>
+                <input type="text" placeholder="Enter your full name" required />
+              </div>
+              <div class="c-form-group">
+                <label>Email Address *</label>
+                <input type="email" placeholder="Enter your email" required />
+              </div>
+            </div>
+            <div class="c-form-group">
+              <label>Phone Number *</label>
+              <input type="tel" placeholder="Enter your phone number" required />
+            </div>
+            <div class="c-form-group">
+              <label>Subject *</label>
+              <select required>
+                <option value="">Select a subject</option>
+                <option value="booking">New Booking</option>
+                <option value="support">Support Inquiry</option>
+                <option value="feedback">Feedback</option>
+                <option value="corporate">Corporate Tie-up</option>
+              </select>
+            </div>
+            <div class="c-form-group">
+              <label>Message *</label>
+              <textarea rows="5" placeholder="Type your message here..." required></textarea>
+            </div>
+            
+            <button type="submit" class="c-submit-btn">
+              Send Message
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p class="c-form-disclaimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Your information is safe with us. We don't share your details.</p>
+          </form>
+        </div>
+
+        <!-- RIGHT: INFO SIDEBAR -->
+        <div class="c-sidebar">
+          <div class="c-info-card">
+            <h3 class="c-ic-title">Contact Information</h3>
+            
+            <div class="c-ic-list">
+              <div class="c-icl-item">
+                <div class="c-icl-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.07 9.81 19.79 19.79 0 0 1 .01 2.18 2 2 0 0 1 2 .01h3a2 2 0 0 1 2 1.72 12.05 12.05 0 0 0.7 2.81 2 2 0 0 1-.45 2.11L6.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.05 12.05 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                <div class="c-icl-text">
+                  <strong>Call Us</strong>
+                  <a href={`tel:${phone}`}>{displayPhone}</a>
+                  <span>24/7 Customer Support</span>
+                </div>
+              </div>
+
+              <div class="c-icl-item">
+                <div class="c-icl-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div class="c-icl-text">
+                  <strong>Email Us</strong>
+                  <a href={`mailto:${email}`}>{email}</a>
+                  <span>We reply within a few minutes</span>
+                </div>
+              </div>
+
+              <div class="c-icl-item">
+                <div class="c-icl-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div class="c-icl-text">
+                  <strong>Visit Us</strong>
+                  <p>{address}</p>
+                </div>
+              </div>
+
+              <div class="c-icl-item">
+                <div class="c-icl-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <div class="c-icl-text">
+                  <strong>Working Hours</strong>
+                  <p>Open 24/7 (Everyday, All Day)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-cta-box">
+              <h3>Need immediate help?</h3>
+              <p>Chat with our support team on WhatsApp for instant confirmation.</p>
+              <a href={waLink} class="c-cta-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.096.54 4.07 1.486 5.788L0 24l6.395-1.467A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.724.854.87-3.638-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+                Message on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       MAP & FAQ SECTION
+  ═══════════════════════════════════════ -->
+  <section class="section section--alt">
+    <div class="wrap fade-in">
+      <div class="c-split-grid">
+        
+        <!-- MAP -->
+        <div class="c-map-wrap">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d62706.18244793836!2d78.6631853629392!3d10.801755146816578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baa2f17042a98f5%3A0xe510b6d267f81498!2sTiruchirappalli%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            title="Yes Yes Cabs Office"
+          ></iframe>
+          <div class="c-map-overlay">
+            <strong>Yes Yes Cabs Head Office</strong>
+            <p>{address}</p>
+            <a href="https://maps.google.com" target="_blank">View on Google Maps</a>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="c-faq-wrap">
+          <div class="c-faq-header">
+            <h2 class="c-section-title">Frequently Asked Questions</h2>
+            <a href="/faq" class="c-view-all">View All FAQs</a>
+          </div>
+          
+          <div class="c-accordion">
+            <details open>
+              <summary>How can I book a ride? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></summary>
+              <p>You can book easily via our website booking form which connects to WhatsApp, or call us directly at {displayPhone}.</p>
+            </details>
+            <details>
+              <summary>What payment methods do you accept? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></summary>
+              <p>We accept Cash, GPay, PhonePe, and all major UPI payments after your ride is completed.</p>
+            </details>
+            <details>
+              <summary>Can I cancel or modify my booking? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></summary>
+              <p>Yes, you can cancel or modify your booking for free if done at least 2 hours before the pickup time.</p>
+            </details>
+            <details>
+              <summary>Do you provide outstation services? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></summary>
+              <p>Yes, we provide specialized outstation packages to Madurai, Chennai, Pondicherry, and all major cities in South India.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       OTHER CONNECTION STRIP
+  ═══════════════════════════════════════ -->
+  <section class="c-strip">
+    <div class="wrap">
+      <div class="c-strip-grid">
+        <h4 class="c-strip-title">Other ways to connect</h4>
+        <div class="c-strip-links">
+          <div class="c-sl-item">
+            <div class="c-sl-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div class="c-sl-text">
+              <strong>Help Center</strong>
+              <span>Find answers quickly</span>
+            </div>
+          </div>
+          <div class="c-sl-item">
+            <div class="c-sl-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            <div class="c-sl-text">
+              <strong>Submit Feedback</strong>
+              <span>Help us improve</span>
+            </div>
+          </div>
+          <div class="c-sl-item">
+            <div class="c-sl-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="c-sl-text">
+              <strong>Partner With Us</strong>
+              <span>Grow with Yes Yes</span>
+            </div>
+          </div>
+          <div class="c-sl-item">
+            <div class="c-sl-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="c-sl-text">
+              <strong>Media Inquiries</strong>
+              <span>For press releases</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  :root {
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+    --bg-light: #f9fafb;
+    --brand-red: #c0161c;
+    --brand-red-dark: #9b1010;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --shadow-premium: 0 10px 40px rgba(0,0,0,0.06);
+  }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .text-brand { color: var(--brand-red); }
+  .section { padding: 100px 0; background: #fff; }
+  .section--alt { background: var(--bg-light); border-top: 1px solid #f1f5f9; }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .faq-hero { background: #fdf2f2; padding: 120px 0 60px; border-bottom: 1px solid #eee; text-align: left; }
+  .faq-hero .tag { background: var(--brand-red); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .faq-hero h1 { font-size: clamp(32px, 5vw, 52px); color: var(--text-dark); margin: 20px 0 15px; font-weight: 900; letter-spacing: -1.5px; }
+  .faq-hero p { font-size: 18px; color: var(--text-muted); max-width: 650px; line-height: 1.6; }
+  .faq-hero strong { color: var(--brand-red); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .text-brand { color: var(--brand-red); }
+  .section { padding: 80px 0; background: #fff; }
+  .section--alt { background: var(--bg-light); border-top: 1px solid #f1f5f9; }
+
+  /* ════════════════════════════════════════
+     MAIN GRID
+  ════════════════════════════════════════ */
+  .c-main-grid { display: grid; grid-template-columns: 1fr 400px; gap: 80px; }
+  .c-section-header { margin-bottom: 40px; }
+  .c-section-title { font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px; }
+  .c-section-sub { font-size: 16px; color: var(--text-muted); }
+
+  /* ════════════════════════════════════════
+     FORM
+  ════════════════════════════════════════ */
+  .c-form { display: flex; flex-direction: column; gap: 24px; }
+  .c-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .c-form-group { display: flex; flex-direction: column; gap: 10px; }
+  .c-form-group label { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+  .c-form-group input, .c-form-group select, .c-form-group textarea {
+    padding: 14px 20px; border: 1px solid #e5e7eb; border-radius: 12px; font-size: 16px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+    width: 100%;
+    color: var(--text-dark);
+  }
+
+  /* Custom Dropdown Styling */
+  .c-form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+    padding-right: 45px;
+  }
+
+  .c-form-group input:focus, .c-form-group select:focus, .c-form-group textarea:focus { border-color: var(--brand-red); box-shadow: 0 0 0 4px rgba(192,22,28,0.05); }
+
+  .c-submit-btn {
+    align-self: flex-start; background: var(--brand-red); color: white; padding: 16px 32px; border-radius: 50px; font-weight: 700;
+    display: flex; align-items: center; gap: 12px; transition: background 0.2s, transform 0.2s; box-shadow: 0 10px 30px rgba(192,22,28,0.2); margin-top: 10px;
+  }
+  .c-submit-btn:hover { background: var(--brand-red-dark); transform: translateY(-2px); }
+  .c-form-disclaimer { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); margin-top: 20px; }
+  .c-form-disclaimer svg { color: #10b981; }
+
+  /* ════════════════════════════════════════
+     SIDEBAR
+  ════════════════════════════════════════ */
+  .c-sidebar { position: sticky; top: 120px; }
+  .c-info-card { background: #fff; border-radius: 20px; border: 1px solid #f1f5f9; padding: 40px; box-shadow: var(--shadow-premium); }
+  .c-ic-title { font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 32px; }
+  .c-ic-list { display: flex; flex-direction: column; gap: 32px; margin-bottom: 40px; }
+  .c-icl-item { display: flex; gap: 20px; }
+  .c-icl-icon { 
+    width: 44px; height: 44px; border-radius: 50%; background: #fef2f2; color: var(--brand-red);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .c-icl-text strong { display: block; font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+  .c-icl-text a { font-size: 15px; color: var(--brand-red); font-weight: 600; text-decoration: none; }
+  .c-icl-text p, .c-icl-text span { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-top: 2px; }
+
+  .c-cta-box { background: #0f172a; border-radius: 16px; padding: 24px; color: white; }
+  .c-cta-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+  .c-cta-box p { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 20px; }
+  .c-cta-link {
+    display: flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: #010101; 
+    padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; transition: transform 0.2s;
+  }
+  .c-cta-link:hover { transform: translateY(-2px); }
+
+  /* ════════════════════════════════════════
+     MAP & FAQ SECTION
+  ════════════════════════════════════════ */
+  .c-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .c-map-wrap { position: relative; height: 450px; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-premium); }
+  .c-map-overlay {
+    position: absolute; bottom: 24px; left: 24px; right: 24px; background: #fff; padding: 24px; border-radius: 16px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-left: 4px solid var(--brand-red);
+  }
+  .c-map-overlay strong { display: block; font-size: 16px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+  .c-map-overlay p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .c-map-overlay a { font-size: 13px; font-weight: 700; color: var(--brand-red); text-decoration: none; }
+
+  .c-faq-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  .c-view-all { font-size: 13px; font-weight: 700; color: var(--brand-red); }
+
+  .c-accordion { display: flex; flex-direction: column; gap: 12px; }
+  .c-accordion details { border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; overflow: hidden; }
+  .c-accordion summary { 
+    padding: 20px 24px; font-size: 15px; font-weight: 700; color: var(--text-dark); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; list-style: none;
+  }
+  .c-accordion summary::-webkit-details-marker { display: none; }
+  .c-accordion summary svg { transition: transform 0.3s; color: var(--text-muted); }
+  .c-accordion details[open] summary svg { transform: rotate(180deg); color: var(--brand-red); }
+  .c-accordion p { padding: 0 24px 20px; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ════════════════════════════════════════
+     STRIP
+  ════════════════════════════════════════ */
+  .c-strip { padding: 60px 0; background: #fff; border-top: 1px solid #f1f5f9; }
+  .c-strip-grid { display: flex; flex-direction: column; gap: 32px; }
+  .c-strip-title { font-size: 16px; font-weight: 800; color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+  .c-strip-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .c-sl-item { display: flex; align-items: center; gap: 16px; cursor: pointer; transition: transform 0.2s; }
+  .c-sl-item:hover { transform: translateY(-3px); }
+  .c-sl-icon { 
+    width: 44px; height: 44px; border-radius: 50%; background: var(--bg-light); color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .c-sl-item:hover .c-sl-icon { background: #fef2f2; color: var(--brand-red); }
+  .c-sl-text strong { display: block; font-size: 14px; font-weight: 800; color: var(--text-dark); margin-bottom: 2px; }
+  .c-sl-text span { font-size: 12px; color: var(--text-muted); }
+
+  /* ════════════════════════════════════════
+     MOBILE
+  ════════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .wrap { padding: 0 40px; }
+    .c-main-grid { grid-template-columns: 1fr; gap: 60px; }
+    .c-sidebar { position: static; }
+    .c-split-grid { grid-template-columns: 1fr; gap: 60px; }
+    .c-strip-links { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  }
+
+  @media (max-width: 768px) {
+    .section { padding: 60px 0; }
+    .wrap { padding: 0 16px; }
+    .faq-hero { padding: 60px 0 30px; }
+    .faq-hero p { margin: 0 auto; font-size: 16px; }
+    .c-section-header { text-align: center; margin-bottom: 30px; }
+    .c-section-title { font-size: 24px; }
+    .c-main-grid { gap: 40px; }
+    .c-form-wrap { padding: 0; }
+    .c-info-card { padding: 24px; }
+    .c-submit-btn { align-self: center; width: 100%; justify-content: center; }
+    .c-form-row { grid-template-columns: 1fr; gap: 16px; }
+    .c-strip-links { grid-template-columns: 1fr; gap: 40px; }
+    .c-sl-item { flex-direction: column; text-align: center; }
+  }
+</style>

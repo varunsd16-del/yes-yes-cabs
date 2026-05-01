@@ -1,0 +1,230 @@
+---
+const phone = '+919894144500';
+const phone2 = '+919943358611';
+const displayPhone = '+91 98941 44500';
+const displayPhone2 = '+91 99433 58611';
+const waLink = `https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20book%20a%20cab`;
+const routes = [
+  { label: 'Cab from Trichy to Chennai', href: '/routes/trichy-to-chennai' },
+  { label: 'Cab from Trichy to Madurai', href: '/routes/trichy-to-madurai' },
+  { label: 'Cab from Trichy to Bangalore', href: '/routes/trichy-to-bangalore' },
+  { label: 'Cab from Trichy to Coimbatore', href: '/routes/trichy-to-coimbatore' },
+  { label: 'Cab from Trichy to Pondicherry', href: '/routes/trichy-to-pondicherry' },
+  { label: 'Cab from Trichy to Rameswaram', href: '/routes/trichy-to-rameswaram' },
+  { label: 'Cab from Trichy to Kumbakonam', href: '/routes/trichy-to-kumbakonam' },
+  { label: 'Cab from Trichy to Ooty', href: '/routes/trichy-to-ooty' },
+];
+const services = [
+  { label: 'Outstation cabs', href: '/packages' },
+  { label: 'Airport taxi', href: '/packages' },
+  { label: 'Airport taxi', href: '/locations/trichy-airport' },
+  { label: 'Local city rides', href: '/packages' },
+  { label: 'Corporate cabs', href: '/packages' },
+  { label: 'Tempo traveller', href: '/packages' },
+];
+const locations = [
+  { label: 'Trichy Railway Junction', href: '/locations/trichy-junction' },
+  { label: 'Trichy Airport (TRZ)', href: '/locations/trichy-airport' },
+  { label: 'Srirangam Temple', href: '/locations/srirangam' },
+  { label: 'Thillai Nagar', href: '/locations/thillai-nagar' },
+];
+const pages = [
+  { label: 'Home', href: '/' },
+  { label: 'About us', href: '/about' },
+  { label: 'Taxi Fare Calculator', href: '/trichy-taxi-fare-calculator' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logos/yesyescabs-brand-logo.png';
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <Image src={logo} alt="YES YES Cabs" height={48} quality="mid" />
+          <span class="footer-logo-text">YES YES Cabs</span>
+        </a>
+        <p class="footer-tagline">Trichy's most trusted 24/7 cab service. Airport pickups, outstation trips, local rides, corporate transport & group tours.</p>
+        <div class="footer-contact">
+  <a href={`tel:${phone}`} class="footer-phone">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/>
+    </svg>
+    {displayPhone}
+  </a>
+  <a href={`tel:${phone2}`} class="footer-phone">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/>
+    </svg>
+    {displayPhone2}
+  </a>
+  <a href={waLink} class="footer-wa" target="_blank" rel="noopener">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.54 4.07 1.486 5.788L.517 22.419l4.756-1.089A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.724.854.87-3.638-.235-.374A9.818 9.818 0 1112 21.818zm5.472-7.436c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+  </svg>
+  Chat on WhatsApp
+</a>
+</div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Our services</h3>
+        {services.map(s => (
+          <a href={s.href} class="footer-link">
+            <span class="link-dot"></span>
+            {s.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h3>Popular routes</h3>
+        {routes.map(r => (
+          <a href={r.href} class="footer-link">
+            <span class="link-dot"></span>
+            {r.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h3>Pick-up points</h3>
+        {locations.map(l => (
+          <a href={l.href} class="footer-link">
+            <span class="link-dot"></span>
+            {l.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick links</h3>
+        {pages.map(p => (
+          <a href={p.href} class="footer-link">
+            <span class="link-dot"></span>
+            {p.label}
+          </a>
+        ))}
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <p>© {new Date().getFullYear()} YES YES Cabs — Tiruchirappalli, Tamil Nadu. All rights reserved.</p>
+        <p class="footer-seo-text">Cab service in Trichy | Taxi Tiruchirappalli | Outstation cab Trichy | Airport taxi Trichy</p>
+      </div>
+      <div class="footer-bottom-right">
+        <p class="dev-credit">
+          Designed & developed by
+          <a href="https://vacsolutions.in" target="_blank" rel="noopener" class="dev-link">VaC Solutions</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+  .footer { background: #1a1a1a; color: rgba(255,255,255,0.7); padding: 48px 0 0; }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1.4fr 1.1fr 1fr;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  /* Brand */
+  .footer-logo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 15px; text-decoration: none; }
+  .footer-logo img { height: 48px; width: auto; object-fit: contain; }
+  .footer-logo-text { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+  .footer-tagline { font-size: 13px; line-height: 1.65; margin-bottom: 16px; }
+  .footer-contact { display: flex; flex-direction: column; gap: 8px; }
+  .footer-phone { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--yellow); }
+  .footer-wa { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #25d366; font-weight: 500; }
+
+  /* Nav columns */
+  .footer-col h3 {
+    font-family: var(--font-head);
+    font-size: 13px; font-weight: 600;
+    color: #fff; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  /* Link with dot effect */
+  .footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    padding: 4px 0;
+    transition: color 0.2s, gap 0.2s;
+    overflow: hidden;
+  }
+  .footer-link:hover {
+    color: rgba(255,255,255,0.92);
+    gap: 8px;
+  }
+  .link-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c0161c;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .footer-link:hover .link-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Bottom bar */
+  .footer-bottom {
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-bottom-left { display: flex; flex-direction: column; gap: 3px; }
+  .footer-bottom p { font-size: 11px; color: rgba(255,255,255,0.35); }
+  .footer-seo-text { font-size: 10px; }
+
+  /* Developer credit */
+  .dev-credit {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    white-space: nowrap;
+  }
+  .dev-link {
+    color: rgba(255,255,255,0.55);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .dev-link:hover {
+    color: var(--yellow);
+    border-color: var(--yellow);
+  }
+
+  @media (max-width: 768px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>

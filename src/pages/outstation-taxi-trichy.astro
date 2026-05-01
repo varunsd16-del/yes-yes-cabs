@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+
+const seoTitle = "Outstation Cabs from Trichy | One Way & Round Trip | Yes Yes Cabs";
+const seoDesc = "Premium outstation taxi service from Trichy to Chennai, Madurai, Bangalore & 20+ cities. One-way drop taxis available at flat rates. AC Sedans & Innovas. Book now +91 98941 44500.";
+const seoKeywords = "outstation taxi trichy, trichy to chennai taxi, one way drop taxi trichy, trichy to madurai cab, trichy outstation car rental, cheapest outstation cab trichy";
+
+const routes = [
+  { city: "Chennai", km: 330, time: "5.5 hrs" },
+  { city: "Madurai", km: 140, time: "2.5 hrs" },
+  { city: "Coimbatore", km: 215, time: "4.5 hrs" },
+  { city: "Bangalore", km: 480, time: "8.5 hrs" },
+  { city: "Pondicherry", km: 200, time: "3.5 hrs" },
+  { city: "Rameshwaram", km: 230, time: "4.5 hrs" },
+];
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} keywords={seoKeywords}>
+  
+  <section class="outstation-hero" style="background: #111; color: white; padding: 100px 0 60px;">
+    <div class="container" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;">
+      <div>
+        <span style="background: #c0161c; color: white; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 700;">#1 Intercity Travel Partner</span>
+        <h1 style="font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.1; margin: 20px 0;">Safe & Reliable <br><span style="color: #ffd84d;">Outstation Cabs</span> From Trichy</h1>
+        <p style="font-size: 18px; margin-bottom: 30px; opacity: 0.9;">Heading out of town? Choose our verified drivers for a stress-free journey. Available for one-way drops and round-trip tours. Starting at just ₹12/km.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 30px;">
+            <div style="border-left: 3px solid #c0161c; padding-left: 15px;">
+                <strong style="display: block; font-size: 20px; color: #ffd84d;">₹12/km</strong>
+                <span style="font-size: 13px; opacity: 0.7;">Sedan Base Fare</span>
+            </div>
+            <div style="border-left: 3px solid #c0161c; padding-left: 15px;">
+                <strong style="display: block; font-size: 20px; color: #ffd84d;">₹15/km</strong>
+                <span style="font-size: 13px; opacity: 0.7;">SUV Base Fare</span>
+            </div>
+        </div>
+        <div style="display: flex; gap: 16px;">
+          <a href="https://wa.me/919894144500" style="background: #25d366; color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 800;">WhatsApp Quote</a>
+        </div>
+      </div>
+      <div style="background: white; padding: 30px; border-radius: 20px; color: #333;">
+        <h3 style="margin-bottom: 20px; text-align: center; font-weight: 800;">Get Outstation Quote</h3>
+        <BookingForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 80px 0;">
+    <div class="container">
+      <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+        <h2 style="font-size: 36px; font-weight: 800;">Popular Intercity Routes from Trichy</h2>
+        <p style="color: #666; font-size: 18px;">We offer competitive flat-rates and per-km pricing for all major cities in South India.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+        {routes.map(r => (
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 30px; border-radius: 16px; transition: 0.3s; cursor: pointer;" onmouseover="this.style.borderColor='#c0161c'">
+            <h3 style="font-size: 22px; margin-bottom: 10px; color: #111;">Trichy to {r.city}</h3>
+            <div style="display: flex; justify-content: space-between; font-size: 15px; color: #666;">
+                <span>{r.km} Kilometers</span>
+                <span>~{r.time}</span>
+            </div>
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 800; color: #c0161c;">Book 1-way Drop</span>
+                <span style="font-size: 20px;">→</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" style="padding: 80px 0; background: #fff; line-height: 1.8;">
+    <div class="container" style="max-width: 900px; margin: 0 auto;">
+      <h2 style="font-size: 32px; font-weight: 800;">The Best Intercity Taxi Service in Tiruchirappalli</h2>
+      <p>Whether you're planning a weekend getaway to the hill stations of Ooty and Kodaikanal or a business trip to Chennai or Bangalore, the mode of transport decides the success of your journey. Yes Yes Cabs is specialized in <strong>outstation taxi services from Trichy</strong>, providing a blend of luxury, safety, and affordability.</p>
+
+      <h3 style="font-size: 24px; font-weight: 700; margin-top: 40px; color: #c0161c;">One-Way Drop Taxi Strategy</h3>
+      <p>Why pay for a round-trip when you only need to go one way? Most local cab operators in Trichy charge for the "up and down" distance even if you only need a drop. We have revolutionized this with our **One-Way Drop Taxi service**. You pay only for the distance you travel, plus one-way tolls. This saves you up to 40% on your travel costs to cities like Chennai, Madurai, or Coimbatore.</p>
+
+      <h3 style="font-size: 24px; font-weight: 700; margin-top: 40px; color: #c0161c;">Safety Features for Long-Distance Rides</h3>
+      <ul>
+        <li><strong>Strict Maintenance:</strong> Every vehicle undergoes a 50-point safety check before any outstation trip.</li>
+        <li><strong>Experienced Highway Drivers:</strong> Our chauffeurs have a minimum of 10 years of experience on major National Highways (NH45, NH7).</li>
+        <li><strong>GPS Tracking:</strong> All outstation cabs are tracked 24/7 by our central command center for passenger safety.</li>
+        <li><strong>First-Aid Ready:</strong> Every car is equipped with a first-aid kit and emergency contact details.</li>
+      </ul>
+
+      <h3 style="font-size: 24px; font-weight: 700; margin-top: 40px; color: #c0161c;">Temple Tours & Pilgrimages</h3>
+      <p>Trichy is the gateway to some of the most sacred temples in South India. We provide dedicated outstation packages for:</p>
+      <ul>
+        <li><strong>Navagraha Temple Tour:</strong> A spiritual circuit spanning Kumbakonam and Thanjavur.</li>
+        <li><strong>Rameswaram Pilgrimage:</strong> Comprehensive tours including Dhanushkodi and Pamban Bridge.</li>
+        <li><strong>Madurai-Palaniv-Kanyakumari:</strong> The ultimate South Tamil Nadu pilgrimage circuit.</li>
+      </ul>
+
+      <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 40px; border-radius: 20px; margin-top: 60px;">
+        <h4 style="margin-top: 0; font-size: 20px; color: #92400e;">⚠️ Avoid "State Permit" Hidden Charges</h4>
+        <p style="margin-bottom: 0; color: #92400e; font-size: 15px;">When booking for Bangalore (Karnataka) or Munnar (Kerala), many operators stay silent about state permit costs. At Yes Yes Cabs, we include all permit and tax information in your initial quote so there are no surprises at the border.</p>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const seoTitle = "Taxi near Trichy Railway Junction | 24/7 Station Pickup | Yes Yes Cabs";
+const seoDesc = "Arriving at Trichy Railway Junction? Book a safe and reliable taxi for your onward journey. Guaranteed pickup, fixed rates, and no station-hustle. Call +91 98941 44500 now.";
+const seoKeywords = "taxi near trichy railway junction, cab at trichy station, trichy junction to airport taxi, budget cab trichy junction, trichy station taxi contact number, TPJ railway station taxi";
+
+const localSchema = {
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  "name": "Yes Yes Cabs Trichy Junction",
+  "description": "24/7 Railway Station taxi pickup and drop service in Trichy. Specialized station transfers and outstation trips from TPJ Junction.",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Yes Yes Cabs",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Trichy Junction",
+      "addressRegion": "Trichy",
+      "addressCountry": "IN"
+    },
+    "telephone": "+919894144500"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Trichy Railway Junction (TPJ)"
+  }
+};
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} keywords={seoKeywords} schema={localSchema}>
+  <!-- HERO SECTION -->
+  <section class="location-hero">
+    <div class="container hero-inner">
+      <span class="tag">24/7 Station Pickup</span>
+      <h1>Reliable <span class="highlight">Taxi at Trichy Junction</span> (TPJ)</h1>
+      <p class="subtitle">Arriving at Tiruchirappalli Junction? Skip the station hustle. Book a pre-fixed AC cab with a verified driver waiting at the <strong>Main Entrance</strong> or <strong>Kallukuzhi Side</strong>.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/919894144500" class="btn-whatsapp">WhatsApp Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES GRID -->
+  <section class="features-section">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M7 20v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/><path d="M8 8V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v4"/><path d="M3 8h18l-1.5 5h-15L3 8Z"/></svg>
+          </div>
+          <h3>Station Transfers</h3>
+          <p>Guaranteed on-time pickups for all trains including <strong>Rockfort</strong>, <strong>Shatabdi</strong>, and <strong>Pallavan Express</strong>.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h12M6 14h12M6 8h12"/><path d="M3 20v-14a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/></svg>
+          </div>
+          <h3>Luggage Support</h3>
+          <p>Our professional drivers provide full assistance with your heavy bags from the station exit to the car.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>City & Beyond</h3>
+          <p>Direct transfers from <strong>TPJ Junction</strong> to Thanjavur, Madurai, or your local hotel with no hidden costs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="content-section">
+    <div class="container narrow-container">
+      <div class="info-card">
+        <h2>Beat the Station Hustle with Yes Yes Cabs</h2>
+        <p>Arriving at Tiruchirappalli Railway Junction at odd hours can be overwhelming. Avoid the crowds and the hassle of local bargaining. With <strong>YES YES Cabs</strong>, you get a dedicated **taxi near Trichy Junction** that ensures a smooth transfer.</p>
+        
+        <div class="trust-indicators">
+          <div class="trust-item">
+            <strong>24/7 Availability</strong>
+            <span>Active for all train timings</span>
+          </div>
+          <div class="trust-item">
+            <strong>Family Safe</strong>
+            <span>Verified, courteous drivers</span>
+          </div>
+          <div class="trust-item">
+            <strong>Transparent Fare</strong>
+            <span>Fixed rates, zero bargaining</span>
+          </div>
+        </div>
+
+        <div class="detailed-text">
+          <h3>Why Travelers Prefer Our Junction Service?</h3>
+          <p>We've specialized in station pickups for over a decade. Whether you land on platform 1 or 7, our team coordinates with you to ensure your driver is waiting at the most convenient exit.</p>
+          
+          <ul class="check-list">
+              <li><strong>Live Tracking:</strong> We monitor train delays to ensure your cab is there when you arrive.</li>
+              <li><strong>Connecting Cabs:</strong> Fastest transfer route from Trichy Junction to TRZ Airport.</li>
+              <li><strong>Clean AC Fleet:</strong> Refresh yourself in a cool car after a long train journey.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* HERO */
+  .location-hero { 
+    background: #111; 
+    color: white; 
+    padding: 120px 0 80px; 
+    text-align: center; 
+    position: relative; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .location-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(192, 22, 28, 0.15) 0%, transparent 70%); }
+  .hero-inner { position: relative; z-index: 2; }
+  .tag { background: #c0161c; color: white; padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  h1 { font-size: clamp(32px, 6vw, 56px); font-weight: 900; margin: 24px 0; line-height: 1.1; color: white; }
+  .highlight { color: #facc15; }
+  .subtitle { font-size: 18px; opacity: 0.9; max-width: 700px; margin: 0 auto 40px; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #c0161c; color: white; padding: 16px 36px; border-radius: 12px; text-decoration: none; font-weight: 800; transition: all 0.3s; box-shadow: 0 10px 20px rgba(192, 22, 28, 0.3); }
+  .btn-primary:hover { background: #9b1010; transform: translateY(-3px); }
+  .btn-whatsapp { background: #25d366; color: white; padding: 16px 36px; border-radius: 12px; text-decoration: none; font-weight: 800; transition: all 0.3s; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2); }
+  .btn-whatsapp:hover { background: #128c7e; transform: translateY(-3px); }
+
+  /* FEATURES */
+  .features-section { margin-top: -40px; position: relative; z-index: 10; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .feature-card { background: white; padding: 32px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #f1f5f9; text-align: center; transition: 0.3s; }
+  .feature-card:hover { transform: translateY(-10px); border-color: #c0161c; }
+  .feature-icon { color: #c0161c; margin-bottom: 20px; display: flex; justify-content: center; }
+  .feature-card h3 { font-size: 20px; font-weight: 800; color: #1e293b; margin-bottom: 12px; }
+  .feature-card p { font-size: 15px; color: #64748b; line-height: 1.6; }
+
+  /* CONTENT */
+  .content-section { padding: 80px 0; background: #f8fafc; }
+  .narrow-container { max-width: 900px; }
+  .info-card { background: white; padding: 50px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #edf2f7; }
+  h2 { font-size: 32px; font-weight: 800; color: #0f172a; margin-bottom: 20px; }
+  .info-card p { font-size: 17px; color: #475569; line-height: 1.8; margin-bottom: 30px; }
+  
+  .trust-indicators { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; padding: 30px; background: #fffbeb; border-radius: 16px; border: 1px solid #fef3c7; }
+  .trust-item strong { display: block; color: #92400e; font-size: 16px; margin-bottom: 4px; }
+  .trust-item span { font-size: 13px; color: #b45309; }
+
+  .detailed-text h3 { font-size: 24px; font-weight: 800; color: #1e293b; margin-bottom: 16px; }
+  .check-list { list-style: none; padding: 0; }
+  .check-list li { position: relative; padding-left: 32px; margin-bottom: 16px; font-size: 16px; color: #334155; }
+  .check-list li::before { content: "✓"; position: absolute; left: 0; color: #c0161c; font-weight: 900; font-size: 20px; }
+
+  @media (max-width: 768px) {
+    .location-hero { padding: 80px 20px 60px; }
+    .info-card { padding: 30px 20px; }
+    .trust-indicators { grid-template-columns: 1fr; text-align: center; }
+    .features-grid { padding: 0 20px; }
+  }
+</style>

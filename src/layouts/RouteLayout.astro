@@ -1,0 +1,179 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+
+interface Props {
+  fromCity: string;
+  toCity: string;
+  distanceKm: number;
+  durationHrs: string;
+  sedanFare: number;
+  suvFare: number;
+  innovaFare: number;
+  description: string;
+  highlights?: string[];
+}
+
+const {
+  fromCity, toCity, distanceKm, durationHrs,
+  sedanFare, suvFare, innovaFare, description, highlights = []
+} = Astro.props;
+
+const slug = `${fromCity.toLowerCase()}-to-${toCity.toLowerCase()}`;
+const seoTitle = `${fromCity} to ${toCity} Cab | One Way & Round Trip | YES YES Cabs — +91 98941 44500 / +91 99433 58611`;
+const seoDesc = `Book ${fromCity} to ${toCity} cab at best price. ${distanceKm}km, ~${durationHrs} hrs. Sedan from ₹${sedanFare.toLocaleString('en-IN')}, Innova from ₹${innovaFare.toLocaleString('en-IN')}. 24/7 available. Call/WhatsApp: +91 98941 44500 / +91 99433 58611`;
+const seoKeywords = `${fromCity.toLowerCase()} to ${toCity.toLowerCase()} cab, ${fromCity.toLowerCase()} to ${toCity.toLowerCase()} taxi, cab from ${fromCity.toLowerCase()} to ${toCity.toLowerCase()}, ${fromCity.toLowerCase()} ${toCity.toLowerCase()} cab fare, outstation cab ${fromCity.toLowerCase()}`;
+
+const routeSchema = {
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  "name": `YES YES Cabs — ${fromCity} to ${toCity} Cab`,
+  "description": seoDesc,
+  "url": `https://yesyescabs.com/routes/${slug}`,
+  "telephone": ["+919894144500", "+919943358611"],
+  "areaServed": [fromCity, toCity],
+  "priceRange": `₹${sedanFare} - ₹${innovaFare}`,
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "YES YES Cabs",
+    "telephone": ["+919894144500", "+919943358611"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tiruchirappalli",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    }
+  }
+};
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} keywords={seoKeywords} canonical={`/routes/${slug}`} schema={routeSchema}>
+  <div class="route-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> › <a href="/packages">Packages</a> › <span>{fromCity} to {toCity}</span>
+      </nav>
+      <h1>{fromCity} to {toCity} Cab Service</h1>
+      <p class="route-sub">{description}</p>
+      <div class="route-meta-pills">
+        <span>📍 {distanceKm} km</span>
+        <span>⏱ ~{durationHrs} hours</span>
+        <span>🚗 Sedan from ₹{sedanFare.toLocaleString('en-IN')}</span>
+        <span>✅ 24/7 available</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container route-body">
+    <div class="route-grid">
+      <div class="route-left">
+        <!-- Fare Table -->
+        <section class="route-section" aria-labelledby="fare-heading">
+          <h2 id="fare-heading">{fromCity} to {toCity} cab fare</h2>
+          <table class="fare-table" aria-label="Cab fare from {fromCity} to {toCity}">
+            <thead>
+              <tr><th>Car type</th><th>Seating</th><th>One way</th><th>Round trip</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sedan (AC)</td><td>4 seater</td>
+                <td>₹{sedanFare.toLocaleString('en-IN')}</td>
+                <td>₹{(sedanFare * 1.9).toLocaleString('en-IN')}</td>
+              </tr>
+              <tr>
+                <td>SUV / Ertiga (AC)</td><td>6 seater</td>
+                <td>₹{suvFare.toLocaleString('en-IN')}</td>
+                <td>₹{(suvFare * 1.9).toLocaleString('en-IN')}</td>
+              </tr>
+              <tr>
+                <td>Toyota Innova (AC)</td><td>7 seater</td>
+                <td>₹{innovaFare.toLocaleString('en-IN')}</td>
+                <td>₹{(innovaFare * 1.9).toLocaleString('en-IN')}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="fare-note">* Fares include driver allowance for trips above 300km. Toll &amp; parking extra.</p>
+        </section>
+
+        {highlights.length > 0 && (
+          <section class="route-section">
+            <h2>About this route</h2>
+            <ul class="highlights-list">
+              {highlights.map(h => <li>{h}</li>)}
+            </ul>
+          </section>
+        )}
+
+        <section class="route-section">
+          <h2>Why book {fromCity} to {toCity} cab with YES YES Cabs?</h2>
+          <ul class="why-list">
+            <li>✅ Verified, experienced drivers who know the route well</li>
+            <li>✅ 24/7 availability — early morning or late night pickups</li>
+            <li>✅ Fully air-conditioned vehicles — Sedan, SUV &amp; Innova</li>
+            <li>✅ Fixed fare shown before booking — no hidden charges</li>
+            <li>✅ Instant WhatsApp confirmation within 5 minutes</li>
+            <li>✅ One-way &amp; round trip options available</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="route-right">
+        <div class="sticky-form">
+          <p class="form-label">Book {fromCity} → {toCity} cab</p>
+          <BookingForm />
+          <div class="or-call">
+            <span>or call us directly</span>
+          </div>
+          <a href="tel:+919894144500" class="call-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            +91 98941 44500
+          </a>
+          <a href="tel:+919943358611" class="call-btn" style="margin-top: 10px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            +91 99433 58611
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+.route-hero { background: var(--red); padding: 32px 0 28px; color: #fff; }
+.breadcrumb { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+.breadcrumb a { color: rgba(255,255,255,0.7); }
+.breadcrumb a:hover { color: #fff; }
+.route-hero h1 { font-size: clamp(22px,4vw,34px); font-weight: 700; color: #fff; margin-bottom: 8px; }
+.route-sub { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 14px; }
+.route-meta-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.route-meta-pills span {
+  background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.25);
+  color: #fff; font-size: 12px; font-weight: 500;
+  padding: 4px 12px; border-radius: 50px;
+}
+.route-body { padding: 32px 20px 48px; }
+.route-grid { display: grid; grid-template-columns: 1fr 360px; gap: 32px; }
+.route-section { margin-bottom: 28px; }
+.route-section h2 { font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 12px; }
+.fare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.fare-table th { background: var(--red); color: #fff; padding: 10px 12px; text-align: left; font-weight: 600; }
+.fare-table td { padding: 10px 12px; border-bottom: 0.5px solid var(--border); }
+.fare-table tr:hover td { background: var(--red-light); }
+.fare-note { font-size: 11px; color: var(--gray); margin-top: 8px; }
+.highlights-list, .why-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.highlights-list li, .why-list li { font-size: 13px; color: var(--gray); line-height: 1.6; padding-left: 4px; }
+.sticky-form { position: sticky; top: 72px; }
+.form-label { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 10px; text-align: center; }
+.or-call { text-align: center; font-size: 12px; color: var(--gray); margin: 10px 0; }
+.call-btn {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; background: var(--dark); color: #fff;
+  font-size: 14px; font-weight: 600; padding: 12px;
+  border-radius: 10px; transition: background 0.2s;
+}
+.call-btn:hover { background: #333; }
+@media (max-width: 768px) {
+  .route-grid { grid-template-columns: 1fr; }
+  .sticky-form { position: static; }
+}
+</style>

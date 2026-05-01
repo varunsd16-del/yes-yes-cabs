@@ -1,0 +1,20 @@
+{
+    "name": "YES YES Cabs",
+    "short_name": "YY Cabs",
+    "description": "Trichy's most trusted 24/7 cab service offering outstation trips and airport taxis.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#c0161c",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "192x192",
+            "type": "image/svg+xml"
+        }
+    ],
+    "categories": [
+        "travel",
+        "transportation"
+    ]
+}

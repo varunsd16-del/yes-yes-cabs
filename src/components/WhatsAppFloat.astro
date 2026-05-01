@@ -1,0 +1,238 @@
+---
+const { label } = Astro.props;
+
+const phone = '919894144500';
+const phone2 = '919943358611';
+const displayPhone = '+91 98941 44500';
+const displayPhone2 = '+91 99433 58611';
+const waLink = `https://wa.me/${phone}?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20book%20a%20cab%20from%20Trichy`;
+---
+
+<div class="float-stack">
+
+  <a href={waLink} class={`float-btn wa-btn ${label ? 'has-label' : ''}`} target="_blank" rel="noopener" aria-label="Book cab via WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.54 4.07 1.486 5.788L0 24l6.395-1.467A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.724.854.87-3.638-.235-.374A9.818 9.818 0 1112 21.818z"/>
+    </svg>
+    {label && <span class="wa-label">{label}</span>}
+  </a>
+
+  <div class="call-float-wrap">
+    <button class="float-btn call-btn" id="callToggle" aria-label="Call us">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/>
+      </svg>
+    </button>
+
+    <div class="call-popup" id="callPopup">
+      <a href={`tel:${phone}`} class="call-number">
+        <span class="call-num-icon">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </span>
+        {displayPhone}
+      </a>
+      <div class="call-divider"></div>
+      <a href={`tel:${phone2}`} class="call-number">
+        <span class="call-num-icon">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72 12.05 12.05 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.05 12.05 0 002.81.7A2 2 0 0122 16.92z"/>
+          </svg>
+        </span>
+        {displayPhone2}
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<style>
+  .float-stack {
+    position: fixed;
+    bottom: 28px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    z-index: 10001;
+  }
+
+  .float-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    position: relative;
+  }
+  .float-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  }
+  .float-btn:active {
+    transform: scale(0.96);
+  }
+
+  .wa-btn   { 
+    background: #25d366; 
+    animation: pulse-wa 2s infinite;
+  }
+  .wa-btn.has-label {
+    width: auto;
+    padding: 0 20px 0 14px;
+    border-radius: 50px;
+    gap: 10px;
+  }
+  .wa-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+  }
+  @keyframes pulse-wa {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+  .call-btn { background: #c0161c; }
+
+  .call-float-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .call-popup {
+    position: absolute;
+    right: 62px;
+    bottom: 0;
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 6px 0;
+    min-width: 180px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(8px) scale(0.95);
+    transform-origin: right center;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .call-popup.open {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(0) scale(1);
+  }
+
+  .call-number {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .call-number:hover { background: rgba(255,255,255,0.07); }
+
+  .call-num-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #c0161c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .call-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 2px 14px;
+  }
+
+  @media (max-width: 768px) {
+    .float-stack {
+      bottom: 20px;
+      right: 15px;
+      gap: 12px;
+    }
+    .float-btn {
+      width: 48px;
+      height: 48px;
+    }
+    .wa-btn.has-label {
+      padding: 0 16px 0 12px;
+      gap: 8px;
+    }
+    .wa-label {
+      font-size: 13px;
+    }
+    .call-popup {
+      right: 56px;
+      min-width: 166px;
+    }
+    .call-number {
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+<script>
+  // Define handlers outside to maintain stable references across page loads
+  const handleToggle = (e: Event) => {
+    // Prevent default and stop propagation for both click and touch
+    if (e.cancelable) e.preventDefault();
+    e.stopPropagation();
+    
+    const popup = document.getElementById('callPopup');
+    if (popup) {
+      popup.classList.toggle('open');
+    }
+  };
+
+  const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
+    const popup = document.getElementById('callPopup');
+    const toggle = document.getElementById('callToggle');
+    
+    // Don't close if clicking the toggle itself (handled by handleToggle)
+    if (toggle?.contains(e.target as Node)) return;
+    
+    popup?.classList.remove('open');
+  };
+
+  function initCallFloat() {
+    const toggle = document.getElementById('callToggle');
+    if (!toggle) return;
+
+    // Remove existing to prevent duplicates
+    toggle.removeEventListener('click', handleToggle as any);
+    toggle.addEventListener('click', handleToggle as any);
+    
+    // Add touchstart for better mobile response
+    toggle.removeEventListener('touchstart', handleToggle as any);
+    toggle.addEventListener('touchstart', handleToggle as any, { passive: false });
+
+    document.removeEventListener('click', handleOutsideClick as any);
+    document.addEventListener('click', handleOutsideClick as any);
+  }
+
+  // Run on first load
+  initCallFloat();
+  // Re-run after Astro page transitions
+  document.addEventListener('astro:page-load', initCallFloat);
+</script>

@@ -1,0 +1,350 @@
+---
+const phone1 = '+919894144500';
+const displayPhone1 = '+91 98941 44500';
+const phone2 = '+919943358611';
+const displayPhone2 = '+91 99433 58611';
+const email = 'yesyestravelstrichy@gmail.com';
+const waLink = `https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20book%20a%20cab`;
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Packages', href: '/packages' },
+  { label: 'About', href: '/about' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
+];
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logos/yesyescabs-brand-logo.png';
+---
+
+<header class="header-outer" id="header">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-inner">
+      <div class="top-left">
+        <a href={`tel:${phone1}`} class="top-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          {displayPhone1}
+        </a>
+        <a href={`tel:${phone2}`} class="top-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          {displayPhone2}
+        </a>
+        <a href={`mailto:${email}`} class="top-item hide-on-mobile">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          {email}
+        </a>
+      </div>
+      <div class="top-right">
+        <span class="top-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8l0 4l2 2"/></svg>
+          24/7 Customer Support
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <div class="main-header">
+    <div class="container nav-inner">
+      <a href="/" class="logo" aria-label="YES YES Cabs Home">
+        <Image src={logo} alt="YES YES Cabs Logo" height={75} quality="max" />
+      </a>
+      
+      <nav class="nav-links" aria-label="Main navigation">
+        {navLinks.map(l => {
+          const pathname = Astro.url.pathname.replace(/\/$/, "");
+          const href = l.href.replace(/\/$/, "");
+          const isActive = pathname === href || (pathname === "" && href === "");
+          
+          return (
+            <a href={l.href} class={`nav-link ${isActive ? 'active' : ''}`}>
+              {l.label}
+              {l.hasDropdown && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg>}
+            </a>
+          );
+        })}
+      </nav>
+
+      <div class="nav-actions">
+        <a href={waLink} class="nav-cta-btn" target="_blank" rel="noopener">Book Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    {navLinks.map(l => {
+      const pathname = Astro.url.pathname.replace(/\/$/, "");
+      const href = l.href.replace(/\/$/, "");
+      const isActive = pathname === href || (pathname === "" && href === "");
+      return (
+        <a href={l.href} class={`mob-link ${isActive ? 'active' : ''}`}>
+          {l.label}
+        </a>
+      );
+    })}
+    <a href={`tel:${phone1}`} class="mob-link mob-phone">{displayPhone1}</a>
+    <a href={`tel:${phone2}`} class="mob-link mob-phone">{displayPhone2}</a>
+    <a href={waLink} class="mob-cta" target="_blank" rel="noopener">Book Now</a>
+  </div>
+</header>
+
+<style>
+.header-outer {
+  position: fixed; 
+  top: 0; 
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+.header-outer.scrolled {
+  background: #fff;
+}
+
+/* TOP BAR */
+.top-bar {
+  background: #111;
+  color: #fff;
+  padding: 8px 0;
+  font-family: 'Inter', sans-serif;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.top-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.top-left, .top-right {
+  display: flex;
+  gap: 24px;
+}
+.top-item {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.top-item svg {
+  color: #fff;
+  opacity: 0.6;
+}
+.top-item:hover {
+  color: #fff;
+}
+
+/* MAIN HEADER with GLASSMORPHISM */
+.main-header {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-outer.scrolled .main-header {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-inner {
+  height: 85px; display: flex; align-items: center;
+  justify-content: space-between; gap: 16px;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.header-outer.scrolled .nav-inner { height: 75px; }
+
+.logo { display: flex; align-items: center; transition: transform 0.3s ease; }
+.logo:hover { transform: scale(1.02); }
+.logo img { height: 75px; width: auto; object-fit: contain; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.header-outer.scrolled .logo img { height: 65px; }
+
+.nav-links { 
+  display: flex; 
+  gap: 8px; 
+  background: rgba(0, 0, 0, 0.03);
+  padding: 6px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.nav-link {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm); font-weight: 600; color: #4b5563;
+  padding: 10px 20px; 
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 40px;
+}
+.nav-link:hover { 
+  color: #c0161c; 
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.nav-link.active { 
+  color: #fff; 
+  background: #c0161c; 
+  box-shadow: 0 4px 15px rgba(192, 22, 28, 0.2);
+}
+
+.nav-link::after { display: none; }
+
+.nav-actions { display: flex; align-items: center; gap: 20px; }
+
+.nav-cta-btn {
+  background: linear-gradient(135deg, #c0161c 0%, #9b1010 100%);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm); font-weight: 700;
+  padding: 12px 32px; border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -6px rgba(192, 22, 28, 0.4);
+  transition: all 0.3s ease;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+}
+.nav-cta-btn:hover { 
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 25px -8px rgba(192, 22, 28, 0.5);
+}
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: rgba(0,0,0,0.03); padding: 10px; border-radius: 10px; border: none; cursor: pointer;
+  transition: background 0.3s;
+}
+.hamburger:hover { background: rgba(0,0,0,0.06); }
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: #111; border-radius: 4px;
+  transition: all 0.3s;
+  position: relative;
+}
+
+/* HAMBURGER TO X TRANSITION */
+.mobile-menu.open ~ .nav-inner #hamburger span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-menu.open ~ .nav-inner #hamburger span:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu.open ~ .nav-inner #hamburger span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+/* Note: Since .mobile-menu is BEFORE .main-header in some structures, this selector might need adjustment. 
+   Wait, in our HTML, .mobile-menu is line 70, which is AFTER .main-header (line 40).
+   So we can't use ~ from .mobile-menu to .main-header.
+   Instead, we should toggle a class on the #hamburger itself or a parent.
+*/
+#hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+#hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+#hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu {
+  display: none; flex-direction: column;
+  background: rgba(255, 255, 255, 0.95); 
+  backdrop-filter: blur(15px);
+  padding: 20px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  position: absolute; top: 100%; left: 0; right: 0;
+  z-index: 99;
+}
+.mob-link {
+  font-size: 16px; font-weight: 600; color: #111;
+  padding: 16px 12px; border-radius: 12px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mob-link:hover, .mob-link.active { 
+  background: rgba(192, 22, 28, 0.05); 
+  color: #c0161c; 
+  padding-left: 20px;
+}
+.mob-link.active::after {
+  content: '→';
+  font-size: 18px;
+  opacity: 0.8;
+}
+.mob-cta {
+  margin-top: 12px; background: #c0161c; color: #fff;
+  text-align: center; padding: 16px; border-radius: 16px;
+  font-size: 16px; font-weight: 700; text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .mobile-menu.open { display: flex; }
+  .hide-on-mobile { display: none; }
+}
+@media (max-width: 640px) {
+  .top-right { display: none; }
+  .nav-inner { height: 65px; gap: 10px; }
+  .header-outer.scrolled .nav-inner { height: 60px; }
+  .logo img { height: 48px; }
+  .header-outer.scrolled .logo img { height: 42px; }
+  .nav-cta-btn { 
+    padding: 10px 18px; 
+    font-size: 13px; 
+    white-space: nowrap; 
+    border-radius: 10px; 
+  }
+  .hamburger { padding: 8px; gap: 4px; }
+  .hamburger span { width: 20px; }
+}
+</style>
+
+<script>
+  function initHeader() {
+    const ham = document.getElementById('hamburger');
+    const menu = document.getElementById('mobile-menu');
+    const header = document.getElementById('header');
+    
+    // Hamburger toggle logic
+    const toggleMenu = () => {
+      const isOpening = menu?.classList.toggle('open');
+      ham?.classList.toggle('open', isOpening); // Toggle class on hamburger too for X effect
+      ham?.setAttribute('aria-expanded', String(isOpening));
+      menu?.setAttribute('aria-hidden', String(!isOpening));
+    };
+
+    ham?.addEventListener('click', toggleMenu);
+
+    // Scroll shadow logic
+    const handleScroll = () => {
+      header?.classList.toggle('scrolled', window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+
+    // Cleanup to prevent duplicate listeners on transition
+    document.addEventListener('astro:before-preparation', () => {
+      ham?.removeEventListener('click', toggleMenu);
+      window.removeEventListener('scroll', handleScroll);
+    }, { once: true });
+  }
+
+  // Rely ONLY on astro:page-load to prevent double initialization
+  document.addEventListener('astro:page-load', initHeader);
+</script>
+

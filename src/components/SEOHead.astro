@@ -1,0 +1,183 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  type?: 'website' | 'article' | 'product' | 'service';
+  schema?: object;
+  serviceSchema?: object;
+}
+
+import imgDefaultOg from '../assets/images/hero/yesyescabs-airport-taxi-service-trichy.webp';
+import imgLogo from '../assets/images/logos/yesyescabs-brand-logo.png';
+import imgInnova from '../assets/images/vehicles/yesyescabs-toyota-innova-crysta-taxi.webp';
+import imgSedan from '../assets/images/vehicles/yesyescabs-premium-sedan-taxi-car.webp';
+
+const {
+  title,
+  description,
+  keywords = 'cab service trichy, taxi trichy, cab booking tiruchirappalli, outstation cab trichy, airport taxi trichy',
+  canonical,
+  ogImage = imgDefaultOg.src,
+  ogImageAlt = 'Taxi service in Trichy airport cab booking Yes Yes Cabs',
+  type = 'website',
+  schema,
+  serviceSchema,
+} = Astro.props;
+
+const siteUrl = 'https://yesyescabs.com';
+const canonicalUrl = new URL(canonical || Astro.url.pathname, siteUrl).href;
+
+// --- STRUCTURED DATA ---
+
+// 1. Expanded LocalBusiness Schema
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  "name": "YES YES Cabs",
+  "alternateName": "Yes Yes Cabs Trichy",
+  "url": siteUrl,
+  "logo": new URL(imgLogo.src, siteUrl).href,
+  "image": [
+    new URL(imgDefaultOg.src, siteUrl).href,
+    new URL(imgInnova.src, siteUrl).href,
+    new URL(imgSedan.src, siteUrl).href
+  ],
+  "description": "YES YES Cabs is Trichy's most trusted 24/7 cab service offering outstation trips, airport taxi, local rides, corporate cabs and tempo traveller group tours in Tiruchirappalli.",
+  "telephone": "+919894144500",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+919894144500",
+    "contactType": "customer service",
+    "areaServed": "IN",
+    "availableLanguage": ["English", "Tamil"]
+  },
+  "priceRange": "₹₹",
+  "currenciesAccepted": "INR",
+  "paymentAccepted": "Cash, UPI, Credit Card",
+  "openingHours": "Mo-Su 00:00-23:59",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "North Andal Street, Teppakulam",
+    "addressLocality": "Tiruchirappalli",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "620001",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "10.7905",
+    "longitude": "78.7047"
+  },
+  "areaServed": [
+    "Tiruchirappalli", "Trichy", "Chennai", "Madurai", "Bangalore",
+    "Coimbatore", "Pondicherry", "Ooty", "Kumbakonam", "Kodaikanal"
+  ],
+  "sameAs": [
+    "https://wa.me/919894144500",
+    "https://g.page/r/your-google-business", // Placeholder - user should update
+    "https://www.facebook.com/yesyescabs",
+    "https://www.instagram.com/yesyescabs"
+  ]
+};
+
+// 2. Breadcrumb Schema
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const breadcrumbItems = [
+  {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": siteUrl
+  },
+  ...pathSegments.map((segment, index) => ({
+    "@type": "ListItem",
+    "position": index + 2,
+    "name": segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' '),
+    "item": new URL(pathSegments.slice(0, index + 1).join('/'), siteUrl).href
+  }))
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbItems
+};
+
+const schemas = [breadcrumbSchema];
+if (Astro.url.pathname === '/') {
+  schemas.push(localBusinessSchema);
+}
+if (schema) schemas.push(schema);
+if (serviceSchema) schemas.push(serviceSchema);
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<meta name="author" content="YES YES Cabs" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+<!-- ⚠️ REPLACE with your actual GSC code from search.google.com/search-console -->
+<!-- <meta name="google-site-verification" content="YOUR_ACTUAL_CODE_HERE" /> -->
+
+<!-- Regional Targeting -->
+<link rel="alternate" hreflang="en-in" href={canonicalUrl} />
+
+<!-- Canonical -->
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Performance: LCP Preload -->
+{ogImage.includes('hero') && (
+  <link rel="preload" as="image" href={ogImage} />
+)}
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:site_name" content="YES YES Cabs" />
+<meta property="og:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_IN" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+<!-- Local SEO - Geo Tags -->
+<meta name="geo.region" content="IN-TN" />
+<meta name="geo.placename" content="Tiruchirappalli" />
+<meta name="geo.position" content="10.7905;78.7047" />
+<meta name="ICBM" content="10.7905, 78.7047" />
+
+<!-- Favicon & PWA -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#c0161c" />
+
+<!-- Typography: Elite Optimized Font Loading -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</noscript>
+
+<!-- JSON-LD Structured Data -->
+{schemas.map(s => (
+  <script type="application/ld+json" set:html={JSON.stringify(s)} />
+))}
+

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// We reuse your master list here to build a beautiful menu of all your trips!
+const allRoutes = [
+  { slug: 'trichy-to-chennai', to: 'Chennai', km: 330, hrs: '5.5', sedan: 12 },
+  { slug: 'trichy-to-madurai', to: 'Madurai', km: 140, hrs: '2.5', sedan: 12 },
+  { slug: 'trichy-to-bangalore', to: 'Bangalore', km: 480, hrs: '8', sedan: 12 },
+  { slug: 'trichy-to-coimbatore', to: 'Coimbatore', km: 215, hrs: '4.5', sedan: 12 },
+  { slug: 'trichy-to-pondicherry', to: 'Pondicherry', km: 200, hrs: '3.5', sedan: 12 },
+  { slug: 'trichy-to-ooty', to: 'Ooty', km: 260, hrs: '6.5', sedan: 12 },
+  { slug: 'trichy-to-kodaikanal', to: 'Kodaikanal', km: 200, hrs: '4.5', sedan: 12 },
+  { slug: 'trichy-to-kumbakonam', to: 'Kumbakonam', km: 90, hrs: '2', sedan: 12 },
+  { slug: 'trichy-to-rameswaram', to: 'Rameswaram', km: 230, hrs: '4.5', sedan: 12 },
+  { slug: 'trichy-to-velankanni', to: 'Velankanni', km: 155, hrs: '3.5', sedan: 12 },
+  { slug: 'trichy-to-thanjavur', to: 'Thanjavur', km: 60, hrs: '1.5', sedan: 12 },
+  { slug: 'trichy-to-salem', to: 'Salem', km: 140, hrs: '3', sedan: 12 },
+  { slug: 'trichy-to-tirunelveli', to: 'Tirunelveli', km: 290, hrs: '5', sedan: 12 },
+  { slug: 'trichy-to-munnar', to: 'Munnar', km: 250, hrs: '6', sedan: 12 },
+  { slug: 'trichy-to-yercaud', to: 'Yercaud', km: 170, hrs: '4', sedan: 12 },
+];
+
+const seoTitle = "All Outstation Taxi Routes from Trichy | YES YES Cabs";
+const seoDesc = "View all outstation cab routes from Trichy. Book a taxi to Chennai, Madurai, Bangalore, Ooty, Rameswaram, and more at fixed per-km fares.";
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} canonical="/routes">
+  <section class="section bg-white" style="padding-top: 100px; min-height: 80vh;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <p class="tag" style="justify-content: center;">Explore Tamil Nadu</p>
+        <h1 class="sec-title">All Outstation Routes</h1>
+        <p class="sec-sub" style="margin: 0 auto; max-width: 600px;">
+          Select your destination below to see exact distance, travel time, and fare options. We guarantee transparent pricing with no hidden charges.
+        </p>
+      </div>
+
+      <div class="routes-grid">
+        {allRoutes.map(r => (
+          <a href={`/routes/${r.slug}`} class="route-row">
+            <div class="route-cities">
+              <strong>Trichy → {r.to}</strong>
+              <span>{r.km} km · ~{r.hrs} hrs driving</span>
+            </div>
+            <div class="route-fare">
+              <strong>₹{r.sedan}/km</strong>
+              <span>Starting fare</span>
+            </div>
+            <div class="route-arrow">→</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .routes-grid { display: flex; flex-direction: column; gap: 12px; max-width: 800px; margin: 0 auto; }
+  .route-row { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 16px 24px; display: flex; align-items: center; gap: 16px; transition: all 0.2s ease; text-decoration: none; }
+  .route-row:hover { border-color: #c0161c; transform: translateX(6px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+  .route-cities { flex: 1; }
+  .route-cities strong { display: block; font-size: 17px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+  .route-cities span { font-size: 13px; color: #6b7280; font-weight: 500;}
+  .route-fare { text-align: right; }
+  .route-fare strong { display: block; font-size: 16px; font-weight: 800; color: #c0161c; margin-bottom: 2px;}
+  .route-fare span { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;}
+  .route-arrow { width: 36px; height: 36px; background: #fef2f2; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #c0161c; flex-shrink: 0; font-weight: bold;}
+  
+  @media(max-width: 600px) {
+    .route-fare { display: none; } /* Hide the extra pricing text on mobile to keep it looking clean */
+    .route-row { padding: 16px; }
+  }
+</style>

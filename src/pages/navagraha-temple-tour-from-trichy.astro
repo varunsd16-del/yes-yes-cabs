@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+import { Picture } from 'astro:assets';
+import imgKeezhperumpallam from '../assets/images/packages/keezhperumpallam-kethu-temple-tour-from-trichy.webp';
+
+const seoTitle = 'Trichy to Navagraha Tour Package Taxi | Best Cabs & Fares';
+const seoDesc = 'Book the finest Navagraha Tour Package from Trichy by Cab. We cover all 9 planetary temples in 2 days safely with AC Innova or Tempo cars. Honest, transparent pricing!';
+const seoKeywords = 'trichy to navagraha tour package taxi, navagraha temple tour from trichy, cab for navagraha tour trichy, innova for navagraha temples, navagraha circuit tour package';
+
+const phone = '+919894144500';
+const waLink = 'https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20am%20looking%20to%20book%20the%20Navagraha%20Tour%20Package.';
+
+// Create a rich detailed itinerary mapped for this specific bespoke page
+const temples = [
+  { name: 'Suryanar Kovil', deity: 'Surya (Sun)', detail: 'Provides health, success, and prosperity.' },
+  { name: 'Thingalur', deity: 'Chandra (Moon)', detail: 'Relieves stress and sorrow.' },
+  { name: 'Vaitheeswaran Kovil', deity: 'Angaraka (Mars)', detail: 'Cures diseases and clears debts.' },
+  { name: 'Thiruvengadu', deity: 'Budha (Mercury)', detail: 'Grants wisdom, intellect, and education.' },
+  { name: 'Alangudi', deity: 'Guru (Jupiter)', detail: 'Blesses with marriage, wealth, and excellence.' },
+  { name: 'Kanjanur', deity: 'Sukra (Venus)', detail: 'Provides wealth, beauty, and domestic happiness.' },
+  { name: 'Thirunallaru', deity: 'Shani (Saturn)', detail: 'Relieves from hardships and brings discipline.' },
+  { name: 'Thirunageswaram', deity: 'Rahu (North Node)', detail: 'Cures snake dosha and brings courage.' },
+  { name: 'Keezhperumpallam', deity: 'Ketu (South Node)', detail: 'Grants liberation (moksha) and spiritual growth.' }
+];
+
+const packageSchema = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  "name": "Navagraha Tour Package Taxi from Trichy",
+  "description": seoDesc,
+  "touristType": "Pilgrimage",
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "INR",
+    "price": "6000",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "YES YES Cabs"
+    }
+  }
+};
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} keywords={seoKeywords} canonical="/navagraha-temple-tour-from-trichy" schema={packageSchema}>
+  
+  <section class="hero-bespoke">
+    <div class="hb-bg">
+      <Picture src={imgKeezhperumpallam} alt="Navagraha Temples architecture" widths={[640, 960, 1920]} sizes="100vw" formats={['avif', 'webp']} quality={90} loading="eager" fetchpriority="high" decoding="sync" class="hb-img" />
+      <div class="hb-overlay"></div>
+    </div>
+    
+    <div class="container hb-content">
+      <div class="hb-text">
+        <div class="hb-tag">🌟 Highly Rated Pilgrimage Trip</div>
+        <h1>Complete Navagraha Tour <br><span style="color:#ffd84d;">by Taxi from Trichy</span></h1>
+        <p class="hb-desc">Experience a spiritually enriching, seamless 2-day journey covering all 9 celestial temples. Travel in ultra-comfortable AC Sedans, Innovas, or Tempo Travellers mapped by Trichy's most experienced pilgrimage drivers.</p>
+        
+        <div class="hb-features" style="display:flex; gap:16px; margin-bottom: 30px; flex-wrap:wrap;">
+          <span style="background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 50px; color: #fff; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);">✔️ All 9 Temples Covered</span>
+          <span style="background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 50px; color: #fff; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);">✔️ Expert Route Drivers</span>
+          <span style="background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 50px; color: #fff; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);">✔️ ~500kms Total Travel</span>
+        </div>
+
+        <div style="display:flex; gap:12px;">
+          <a href={waLink} target="_blank" style="padding: 16px 28px; background: #25d366; color: white; border-radius: 12px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; box-shadow: 0 4px 15px rgba(37,211,102,0.3);">
+            Get Custom Quote on WhatsApp
+          </a>
+        </div>
+      </div>
+      
+      <div class="hb-form">
+        <div style="background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+          <h3 style="margin-top:0; font-size: 20px; font-weight: 800; color: #111; margin-bottom: 20px; text-align:center;">Book Your Pilgrimage</h3>
+          <BookingForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="display:grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;">
+      
+      <div>
+        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 24px; color:#111;">Why YES YES Cabs for Navagraha?</h2>
+        <p style="font-size: 16px; color: #555; line-height: 1.7; margin-bottom: 24px;">The Navagraha circuit is complex, spanning across Kumbakonam, Mayiladuthurai, and Karaikal areas. General taxi apps fail here because their drivers do not know temple timings, closing hours, or efficient routing.</p>
+        
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div style="border-left: 4px solid #c0161c; padding-left: 16px;">
+            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">1. Flawless Route Planning</h4>
+            <p style="color:#666; font-size: 14px;">Temples close between 12:30 PM & 4:00 PM. Our drivers perfectly time the route from Trichy so you aren't stuck waiting for doors to open.</p>
+          </div>
+          <div style="border-left: 4px solid #c0161c; padding-left: 16px;">
+            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">2. Transparent Fleet Pricing (No App Hidden Fees)</h4>
+            <p style="color:#666; font-size: 14px;">Unlike aggregators who charge wildly for waiting time or exact kilometer surcharges, our packages clearly define Base AC Fare + Driver Batta + Tolls up front.</p>
+          </div>
+          <div style="border-left: 4px solid #c0161c; padding-left: 16px;">
+            <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">3. Comfort for Elders & Families</h4>
+            <p style="color:#666; font-size: 14px;">We provide premium AC Innova Crystas and spacious Tempo Travellers packed with legroom so elders enjoy the spiritual journey without physical strain.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #fdf8f6; padding: 40px; border-radius: 20px; border: 1px solid #fee2e2;">
+        <h3 style="font-size: 24px; font-weight: 800; color: #c0161c; margin-bottom: 24px;">The 9 Shrines Itinerary</h3>
+        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap: 16px;">
+          {temples.map((t, i) => (
+            <li style="display:flex; gap: 16px; align-items:flex-start;">
+              <div style="background:#c0161c; color:white; border-radius:50%; width: 28px; height: 28px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-weight:700; font-size:14px; margin-top:2px;">{i+1}</div>
+              <div>
+                <strong style="font-size: 16px; color:#111; display:block;">{t.name} <span style="color:#c0161c;">({t.deity})</span></strong>
+                <span style="font-size: 14px; color:#666;">{t.detail}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+.hero-bespoke { position: relative; overflow: hidden; }
+.hb-bg { position: absolute; inset: 0; }
+.hb-img { width: 100%; height: 100%; object-fit: cover; }
+.hb-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.2) 100%); }
+
+.hb-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.hb-tag {
+  background: #c0161c;
+  color: white;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.hb-text h1 {
+  font-size: clamp(36px, 4.5vw, 54px);
+  color: white;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.hb-desc {
+  font-size: 18px;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 580px;
+}
+
+@media (max-width: 900px) {
+  .hb-content { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 40px; }
+  .hb-text h1 { font-size: 32px; }
+  .section > .container { grid-template-columns: 1fr !important; }
+}
+</style>

@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+
+const seoTitle = "Tempo Traveller in Trichy | 12, 14, 17 Seater AC Rental | Yes Yes Cabs";
+const seoDesc = "Book premium AC Tempo Travellers in Trichy for family trips, weddings, and temple tours. 12 to 17 seater options available with professional drivers. Starting from ₹22/km. Hire now!";
+const seoKeywords = "tempo traveller in trichy, 12 seater tempo traveller trichy, tempo traveller rent in tiruchirappalli, bus rental trichy, group travel cab trichy, 17 seater tempo traveller";
+
+import imgTempo from '../assets/images/vehicles/yesyescabs-tempo-traveller-rental-trichy.webp';
+
+const features = [
+  { title: "Pushback Seats", desc: "Premium adjustable seating for long journey comfort." },
+  { title: "Individual AC Vents", desc: "Perfect cooling for every passenger in the vehicle." },
+  { title: "LED TV & Music", desc: "Full entertainment system for family group fun." },
+  { title: "Ample Luggage space", desc: "Dedicated rear space for all your suitcases." },
+];
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} keywords={seoKeywords}>
+  
+  <section class="tempo-hero" style={`background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('${imgTempo.src}'); background-size: cover; background-position: center; padding: 120px 0 80px; color: white; min-height: 500px; display: flex; align-items: center;`}>
+    <div class="container" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center;">
+      <div>
+        <h1 style="font-size: clamp(32px, 5vw, 60px); font-weight: 900; line-height: 1.1; margin-bottom: 24px;">Premium <span style="color: #ffd84d;">Tempo Traveller</span> <br>Rental in Trichy</h1>
+        <p style="font-size: 20px; line-height: 1.6; margin-bottom: 32px; opacity: 0.9;">Planning a family pilgrimage or a wedding trip? Travel together in comfort. Our AC Tempo Travellers are perfect for groups of 10 to 17 people.</p>
+        
+        <div style="display: flex; gap: 24px; margin-bottom: 40px;">
+            <div style="text-align: center;">
+                <div style="font-size: 32px; font-weight: 900; color: #ffd84d;">12</div>
+                <div style="font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Seater</div>
+            </div>
+            <div style="width: 1px; background: rgba(255,255,255,0.3);"></div>
+            <div style="text-align: center;">
+                <div style="font-size: 32px; font-weight: 900; color: #ffd84d;">14</div>
+                <div style="font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Seater</div>
+            </div>
+            <div style="width: 1px; background: rgba(255,255,255,0.3);"></div>
+            <div style="text-align: center;">
+                <div style="font-size: 32px; font-weight: 900; color: #ffd84d;">17</div>
+                <div style="font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Seater</div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px;">
+          <a href="https://wa.me/919894144500" style="background: white; color: #111; padding: 18px 40px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 18px;">Get Brochure</a>
+        </div>
+      </div>
+      <div style="background: white; padding: 35px; border-radius: 24px; color: #333; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+        <h3 style="text-align: center; margin-bottom: 24px; font-weight: 800;">Group Trip Inquiry</h3>
+        <BookingForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding: 100px 0; background: #fff;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+        {features.map(f => (
+          <div style="padding: 40px; border-radius: 20px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center;">
+            <div style="width: 60px; height: 60px; background: #c0161c; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">✓</div>
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px;">{f.title}</h3>
+            <p style="color: #64748b; font-size: 15px; margin: 0;">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" style="padding: 80px 0; line-height: 1.8;">
+    <div class="container" style="max-width: 900px; margin: 0 auto;">
+      <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 24px;">Luxury Group Travel: Tempo Traveller Rental in Trichy</h2>
+      <p>Group travel often becomes stressful when people have to split into multiple small cars. Our **Tempo Traveller service in Trichy** solves this by keeping your entire group together, ensuring the journey is as enjoyable as the destination. Whether it's a 9-temple Navagraha tour or a wedding party, Yes Yes Cabs provides the most comfortable large-vehicle experience in the region.</p>
+
+      <h3 style="font-size: 24px; font-weight: 700; margin-top: 40px; color: #c0161c;">Ideal for Temple Circuits</h3>
+      <p>Trichy and Kumbakonam are known for their magnificent temples. For pilgrimage groups, our tempo travellers offer the perfect sanctuary between stops. With high-roof ceilings and generous legroom, even the elderly in your family will find the long spiritual circuit relaxing.</p>
+
+      <h3 style="font-size: 24px; font-weight: 700; margin-top: 40px; color: #c0161c;">Corporate & Wedding Events</h3>
+      <p>Managing transport for a wedding or a corporate event can be a logistical nightmare. We offer dedicated Tempo Traveller rentals for:</p>
+      <ul>
+        <li><strong>Marriage Guest Transport:</strong> Picking up guests from Trichy Railway Station or Airport and dropping them at wedding halls.</li>
+        <li><strong>Corporate Workshops:</strong> Transporting employees for off-site training or team-building events in Kodai or Ooty.</li>
+        <li><strong>School/College Trips:</strong> Safe and monitored transport for small groups of students and teachers.</li>
+      </ul>
+
+      <div style="background: #111; color: white; padding: 50px; border-radius: 30px; margin-top: 60px; text-align: center;">
+        <h3 style="color: white; font-size: 28px; margin-top: 0;">Why pay for 3 cars when 1 Tempo can fit everyone?</h3>
+        <p style="color: #999;">Save up to 30% on fuel and toll costs by choosing group transport.</p>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

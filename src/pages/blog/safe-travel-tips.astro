@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Picture } from 'astro:assets';
+
+const seoTitle = "10 Safe Travel Tips for Long Distance Outstation Trips from Trichy";
+const seoDesc = "Planning a long journey? Follow these 10 essential safe travel tips for outstation trips from Trichy to ensure a comfortable and secure ride for your family.";
+---
+
+<BaseLayout title={seoTitle} description={seoDesc}>
+  <article class="blog-article">
+    <header class="article-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › <span>Safe Travel Tips</span></div>
+        <h1>{seoTitle}</h1>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <div class="article-content">
+        <p class="intro">
+          Traveling long distances, especially with family or for pilgrimages, requires careful planning and a focus on safety. At YES YES Cabs, your security is our top priority. Here are our top 10 expert tips for a safe outstation journey.
+        </p>
+
+        <h2>1. Choose the Right Vehicle</h2>
+        <p>Ensure the car is appropriate for the terrain and the number of passengers. For hill stations like Ooty or Kodaikanal, we recommend robust SUVs with experienced hill drivers.</p>
+
+        <h2>2. Verify Driver Credentials</h2>
+        <p>Always book through a registered agency that background-checks their chauffeurs. At <strong>YES YES Cabs</strong>, all our drivers are verified and highly experienced on South Indian highways.</p>
+
+        <h2>3. Inspect the Car Before Departure</h2>
+        <p>Check for tire pressure, working AC, and cleanliness. Our fleet undergoes a 20-point safety check before every outstation trip.</p>
+
+        <h2>4. Plan Your Rest Stops</h2>
+        <p>Don't push for continuous driving. Plan stops every 2-3 hours at safe, clean restaurants. Our drivers know the best hygienic stops on all major routes from Trichy.</p>
+
+        <h2>5. Keep Emergency Contacts Ready</h2>
+        <p>Always have our 24/7 support number (+91 98941 44500) saved. We provide real-time assistance for any en-route requirements.</p>
+
+        <div class="cta-box">
+          <h3>Planning an Outstation Trip?</h3>
+          <p>Book a safe, professional cab from Trichy today.</p>
+          <a href="/outstation-taxi-trichy" class="btn-primary">View Outstation Rates</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-hero { background: #fdf2f2; padding: 80px 0 40px; text-align: center; }
+  .breadcrumb { font-size: 13px; margin-bottom: 10px; color: #666; }
+  .breadcrumb a { color: #c0161c; text-decoration: none; }
+  h1 { font-size: 32px; font-weight: 800; color: #111; max-width: 800px; margin: 0 auto; }
+  .article-layout { padding: 40px 0 80px; max-width: 800px; margin: 0 auto; }
+  .article-content { line-height: 1.8; color: #333; font-size: 17px; }
+  .intro { font-size: 19px; font-weight: 500; border-left: 4px solid #c0161c; padding-left: 20px; margin-bottom: 30px; }
+  h2 { font-size: 24px; font-weight: 800; margin: 30px 0 15px; color: #111; }
+  .cta-box { background: #111; color: #fff; padding: 30px; border-radius: 16px; margin-top: 40px; text-align: center; }
+  .cta-box h3 { color: #fff; margin-bottom: 10px; }
+  .btn-primary { display: inline-block; background: #c0161c; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 15px; }
+</style>

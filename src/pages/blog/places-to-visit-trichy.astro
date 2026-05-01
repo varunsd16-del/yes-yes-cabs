@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Picture } from 'astro:assets';
+
+const seoTitle = "Top 5 Must-Visit Places in Trichy (Tiruchirappalli) Guide";
+const seoDesc = "Discover the best places to visit in Trichy, from the historic Rockfort Temple to the spiritual Srirangam. Your complete local travel guide by YES YES Cabs.";
+---
+
+<BaseLayout title={seoTitle} description={seoDesc}>
+  <article class="blog-article">
+    <header class="article-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › <span>Places to Visit</span></div>
+        <h1>{seoTitle}</h1>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <div class="article-content">
+        <p class="intro">
+          Tiruchirappalli, popularly known as Trichy, is a city where history meets spirituality. As your local travel experts, we've curated the top 5 must-visit destinations for anyone traveling to this heart of Tamil Nadu.
+        </p>
+
+        <h2>1. Rockfort Ucchi Pillayar Temple</h2>
+        <p>A 7th-century temple perched atop a massive rock. The 437 steps are worth the effort for the panoramic view of the entire city and the Cauvery river.</p>
+
+        <h2>2. Sri Ranganathaswamy Temple, Srirangam</h2>
+        <p>The largest functioning Hindu temple in the world. Its 21 magnificent gopurams and intricate carvings are a masterpiece of Dravidian architecture.</p>
+
+        <h2>3. Jambukeswarar Temple, Thiruvanaikoil</h2>
+        <p>One of the five major Shiva temples (Pancha Bhoota Stalam) representing the element of Water. The sanctum has a subterranean water spring.</p>
+
+        <h2>4. St. Lourdes Church</h2>
+        <p>Located near the Rockfort, this Gothic-style church is famous for its stunning stained-glass paintings and serene atmosphere.</p>
+
+        <h2>5. Butterfly Park</h2>
+        <p>A great spot for families and nature lovers, located on the banks of the Cauvery. It's one of the largest butterfly parks in Asia.</p>
+
+        <div class="cta-box">
+          <h3>Need a Local Guide & Cab?</h3>
+          <p>Explore Trichy comfortably with our expert local drivers.</p>
+          <a href="/taxi-service-in-trichy" class="btn-primary">Book Local City Ride</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-hero { background: #fdf2f2; padding: 80px 0 40px; text-align: center; }
+  .breadcrumb { font-size: 13px; margin-bottom: 10px; color: #666; }
+  .breadcrumb a { color: #c0161c; text-decoration: none; }
+  h1 { font-size: 32px; font-weight: 800; color: #111; max-width: 800px; margin: 0 auto; }
+  .article-layout { padding: 40px 0 80px; max-width: 800px; margin: 0 auto; }
+  .article-content { line-height: 1.8; color: #333; font-size: 17px; }
+  .intro { font-size: 19px; font-weight: 500; border-left: 4px solid #c0161c; padding-left: 20px; margin-bottom: 30px; }
+  h2 { font-size: 24px; font-weight: 800; margin: 30px 0 15px; color: #111; }
+  .cta-box { background: #111; color: #fff; padding: 30px; border-radius: 16px; margin-top: 40px; text-align: center; }
+  .cta-box h3 { color: #fff; margin-bottom: 10px; }
+  .btn-primary { display: inline-block; background: #c0161c; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 15px; }
+</style>

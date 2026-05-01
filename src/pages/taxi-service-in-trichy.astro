@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+
+const seoTitle = "No.1 Taxi Service in Trichy | 24/7 Local & Outstation Cabs";
+const seoDesc = "Book the most reliable taxi service in Trichy starting from ₹12/km. 24/7 availability for local rides, airport pickups, and outstation trips. Professional drivers and AC cabs. Call +91 98941 44500 / +91 99433 58611 now.";
+const seoKeywords = "taxi service in trichy, cab service trichy, book taxi trichy, call taxi trichy, reliable cabs in tiruchirappalli, affordable taxi trichy";
+
+const faq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a taxi cost in Trichy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For local rides in Trichy, we offer various packages. For outstation, Sedan starts at ₹12/km and SUV starts at ₹15/km. We maintain transparent pricing with no hidden charges."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are your taxis available 24/7 in Trichy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Yes Yes Cabs operates 24 hours a day, 7 days a week. Whether you need a midnight airport drop or an early morning temple tour, we are always available."
+      }
+    }
+  ]
+};
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} keywords={seoKeywords} schema={faq}>
+  
+  <section class="service-hero bg-red" style="padding: 100px 0 60px; color: white; background: #c0161c;">
+    <div class="container" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;">
+      <div>
+        <h1 style="font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.1; color: white;">Best Taxi Service <br><span style="color: #ffd84d;">In Trichy</span></h1>
+        <p style="font-size: 18px; margin: 24px 0 32px; opacity: 0.9; max-width: 600px;">Safe, Punctual, and Professional. Trichy's most trusted choice for over 8 years. Verified drivers at your service 24/7 for local and airport rides.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+          <a href="https://wa.me/919894144500" style="background: #25d366; color: white; padding: 16px 32px; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 18px; display: inline-flex; align-items: center; gap: 10px;">
+             WhatsApp
+          </a>
+        </div>
+      </div>
+      <div style="background: white; padding: 32px; border-radius: 20px; color: #333; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <h3 style="margin-bottom: 24px; text-align: center; font-weight: 800;">Instant Ride Quote</h3>
+        <BookingForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" style="padding: 80px 0; background: #fff;">
+    <div class="container" style="max-width: 900px; margin: 0 auto; line-height: 1.8;">
+      <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 24px;">Complete Taxi Solutions in Tiruchirappalli</h2>
+      <p>Finding a reliable <strong>taxi service in Trichy</strong> shouldn't be a gamble. At Yes Yes Cabs, we have spent nearly a decade perfecting the art of local transport. Whether you are landing at Trichy Airport (TRZ), heading to the Railway Junction, or planning a temple tour to Srirangam or Rockfort, we provide the cleanest cars and the most professional drivers in the region.</p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin: 40px 0;">
+        <div style="background: #f8fafc; padding: 24px; border-radius: 12px; border-bottom: 4px solid #c0161c;">
+            <h3 style="color: #c0161c; margin-top: 0;">Local City Rides</h3>
+            <p style="font-size: 14px;">Point-to-point transfers anywhere in Trichy. Hospital visits, shopping, or office drops.</p>
+        </div>
+        <div style="background: #f8fafc; padding: 24px; border-radius: 12px; border-bottom: 4px solid #c0161c;">
+            <h3 style="color: #c0161c; margin-top: 0;">24/7 Airport Taxi</h3>
+            <p style="font-size: 14px;">Guaranteed on-time pickup for your flights. We track your flight status live.</p>
+        </div>
+        <div style="background: #f8fafc; padding: 24px; border-radius: 12px; border-bottom: 4px solid #c0161c;">
+            <h3 style="color: #c0161c; margin-top: 0;">Outstation Drops</h3>
+            <p style="font-size: 14px;">One-way or round-trip journeys to Chennai, Madurai, or Bangalore.</p>
+        </div>
+      </div>
+
+      <h2 style="font-size: 28px; font-weight: 800; margin-top: 50px;">Why We Are Trichy's #1 Choice</h2>
+      <p>We understand that when you search for "cabs near me" in Trichy, you are looking for more than just a car—you are looking for safety and peace of mind. Here is why thousands of families trust Yes Yes Cabs:</p>
+      
+      <h3 style="font-size: 22px; font-weight: 700; margin-top: 32px;">1. Strictly AC & Well-Maintained Fleet</h3>
+      <p>Unlike many local operators, we only provide well-maintained, air-conditioned vehicles. Our fleet includes the popular Swift Dzire (Sedan), Toyota Innova Crysta (SUV), and Force Tempo Travellers for larger groups.</p>
+
+      <h3 style="font-size: 22px; font-weight: 700; margin-top: 32px;">2. Police-Verified Professional Drivers</h3>
+      <p>Your safety is our priority. Every chauffeur at Yes Yes Cabs undergoes a thorough background check. They are trained not just in driving, but in customer hospitality, ensuring a smooth and polite experience.</p>
+
+      <h3 style="font-size: 22px; font-weight: 700; margin-top: 32px;">3. No Surge Pricing, No Hidden Fees</h3>
+      <p>Aggregator apps often charge double or triple during peak hours at Trichy Junction or the Airport. We maintain **fixed, transparent pricing** year-round. You pay exactly what was promised at the time of booking.</p>
+
+      <div style="background: #111; color: white; padding: 40px; border-radius: 20px; margin: 60px 0; text-align: center;">
+        <h2 style="color: white; margin-top: 0;">Book Your Trichy Taxi in 60 Seconds</h2>
+        <p style="color: #ccc;">No app download required. Just call or message us on WhatsApp for instant confirmation.</p>
+      </div>
+
+      <h2 style="font-size: 28px; font-weight: 800; margin-top: 50px;">Local Landmarks & Destinations We Cover</h2>
+      <p>Our <strong>cab service in Trichy</strong> is perfectly structured for both business and leisure travel. We frequently provide transportation to:</p>
+      <ul>
+        <li><strong>Srirangam Temple:</strong> The world's largest functioning Hindu temple.</li>
+        <li><strong>Rockfort Samayapuram:</strong> Ideal for half-day temple tours.</li>
+        <li><strong>Tiruchirappalli International Airport (TRZ):</strong> Reliable drops for domestic and international flights.</li>
+        <li><strong>BHEL & NIT Trichy:</strong> Corporate pickups and student visitor drops.</li>
+        <li><strong>Chatram & Central Bus Stand:</strong> Safe last-mile connectivity.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq-section" style="background: #f8fafc; padding: 80px 0;">
+    <div class="container" style="max-width: 800px; margin: 0 auto;">
+      <h2 style="text-align: center; margin-bottom: 40px; font-weight: 800;">Frequently Asked Questions</h2>
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <h4 style="margin: 0 0 12px 0; font-size: 18px; color: #111;">What are the taxi rates in Trichy for outstation?</h4>
+          <p style="margin: 0; color: #444;">For outstation trips, we charge ₹12/km for Sedans like Dzire and ₹15/km for SUVs like Ertiga. Driver beta and tolls are additional as per actuals.</p>
+        </div>
+        <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <h4 style="margin: 0 0 12px 0; font-size: 18px; color: #111;">Is there a night charge for Trichy airport pickups?</h4>
+          <p style="margin: 0; color: #444;">No, we do not charge any extra night surcharges for airport pickups or drops. Our rates are consistent throughout the 24-hour cycle.</p>
+        </div>
+        <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          <h4 style="margin: 0 0 12px 0; font-size: 18px; color: #111;">Can I book a cab for a one-way drop from Trichy?</h4>
+          <p style="margin: 0; color: #444;">Yes! We provide one-way drop taxi services to Chennai, Coimbatore, Madurai, and other major cities. You only pay for the distance traveled.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  @media (max-width: 768px) {
+    section > .container { grid-template-columns: 1fr !important; gap: 30px !important; }
+    .service-hero { padding: 60px 0 40px !important; }
+    .service-hero h1 { text-align: center; }
+    .service-hero p { text-align: center; margin-left: auto; margin-right: auto; }
+    .service-hero div:first-child div { justify-content: center; }
+    .service-hero div[style*="background: white"] { padding: 20px !important; }
+  }
+</style>

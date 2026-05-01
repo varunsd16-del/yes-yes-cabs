@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Page Not Found | YES YES Cabs" 
+  description="The page you are looking for does not exist. Return to YES YES Cabs to book top-class cab services in Trichy."
+>
+  <section class="section" style="min-height: 70vh; display: flex; align-items: center; text-align: center;">
+    <div class="container">
+      <h1 style="font-size: 100px; color: #c0161c; font-weight: 900; margin-bottom: 20px;">404</h1>
+      <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 16px;">Oops! Page Not Found</h2>
+      <p style="font-size: 18px; color: #666; max-width: 600px; margin: 0 auto 40px;">
+        It looks like you've taken a wrong turn! The requested route might have been removed or the URL is incorrect. Don't worry, let's get you back on track.
+      </p>
+      
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <a href="/" style="padding: 14px 28px; background: #c0161c; color: white; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform 0.2s;">Go to Homepage</a>
+        <a href="/contact" style="padding: 14px 28px; background: white; color: #111; border: 1px solid #ddd; border-radius: 8px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.2s;">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+
+const seoTitle = "Trichy Taxi Fare Calculator (2026) – Cheapest Cab Rates in Trichy";
+const seoDesc = "Calculate your Trichy taxi fare instantly. View the cheapest cab rates in Trichy for local city rides, airport transfers, and outstation trips. AC Sedans starting at just ₹12/km. Transparent pricing, zero hidden costs.";
+const seoKeywords = "trichy taxi fare, cheap taxi in trichy, trichy taxi price per km, trichy airport taxi fare, outstation cab charges trichy, lowest cab fare trichy";
+
+const fareTable = [
+  { vehicle: "AC Sedan (Dzire/Etios)", rate: "₹12/km", best: "Solo/Couples" },
+  { vehicle: "SUV / Ertiga", rate: "₹15/km", best: "Families (5-6)" },
+  { vehicle: "Innova Crysta", rate: "₹18/km", best: "Premium Travel" },
+  { vehicle: "Tempo Traveller", rate: "₹22/km", best: "Groups (12+)" }
+];
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} keywords={seoKeywords}>
+  <section class="fare-hero">
+    <div class="container">
+      <p class="tag">100% Transparent Pricing</p>
+      <h1>Trichy Taxi Fare Calculator</h1>
+      <p class="subtitle">Get the most accurate and <strong>cheapest taxi rates in Trichy</strong> for 2026. No surge pricing, no hidden fees.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container fare-layout">
+      <div class="fare-content">
+        <h2>Detailed Taxi Fare Chart (2026)</h2>
+        <p>At <strong>YES YES Cabs</strong>, we believe in honest pricing. Whether you're looking for a <strong>cheap taxi in Trichy</strong> for a quick city drop or a premium Innova for an outstation journey, our rates are fixed and fair.</p>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Vehicle Type</th>
+                <th>Outstation Rate</th>
+                <th>Recommended For</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fareTable.map(row => (
+                <tr>
+                  <td><strong>{row.vehicle}</strong></td>
+                  <td><span class="highlight">{row.rate}</span></td>
+                  <td>{row.best}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box">
+          <h4>💡 Price Per KM Breakdown:</h4>
+          <ul>
+            <li><strong>Minimum Distance:</strong> 250km per day for outstation.</li>
+            <li><strong>Driver Batta:</strong> ₹500 - ₹600 per day depending on vehicle.</li>
+            <li><strong>Tolls & Parking:</strong> Charged at actuals (Fastag).</li>
+            <li><strong>Night Charges:</strong> Applies only if driving between 10 PM - 6 AM.</li>
+          </ul>
+        </div>
+
+        <h2>Why We Offer the Lowest Cab Fare in Trichy?</h2>
+        <p>We own our fleet, which allows us to eliminate the "middleman" commission found in apps like Ola or Uber. This ensures that you get the <strong>best taxi price in Trichy</strong> while our drivers earn a fair wage.</p>
+        
+        <h3>Airport Taxi Fare (Fixed Rates)</h3>
+        <p>Looking for <strong>trichy airport taxi fare</strong>? We offer flat-rate drops to the airport from any part of Trichy city starting at ₹1,200 (including entry fees). No more worrying about the meter running in traffic!</p>
+
+        <div class="faq-fare">
+          <h3>Fare FAQs</h3>
+          <div class="faq-item">
+            <strong>Is the ₹12/km rate valid for round trips?</strong>
+            <p>Yes, the ₹12/km rate is for our AC Sedan round trips. For one-way drops, we offer special flat-rate discounts.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Do you charge for return journey in one-way trips?</strong>
+            <p>No! For our specialized one-way drop service, you only pay for the distance traveled. This is why we are known as the <strong>cheapest taxi in Trichy</strong> for one-way journeys.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="fare-sidebar">
+        <div class="sidebar-card">
+          <h4>Get Exact Quote</h4>
+          <p>Fill the form below for an instant fare calculation via WhatsApp.</p>
+          <BookingForm />
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .fare-hero { background: #111; color: white; padding: 100px 0 60px; text-align: center; }
+  .tag { background: #c0161c; color: white; display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 15px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 900; margin-bottom: 16px; }
+  .subtitle { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+  .fare-layout { display: grid; grid-template-columns: 1fr 350px; gap: 40px; margin-top: 40px; }
+  .fare-content { line-height: 1.8; color: #333; }
+  h2 { font-size: 28px; font-weight: 800; color: #111; margin: 40px 0 20px; }
+  
+  .table-wrapper { overflow-x: auto; margin: 30px 0; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th, td { padding: 20px; text-align: left; border-bottom: 1px solid #f3f4f6; }
+  th { background: #f9fafb; font-weight: 800; color: #111; font-size: 14px; text-transform: uppercase; }
+  .highlight { color: #c0161c; font-weight: 800; font-size: 18px; }
+
+  .info-box { background: #fffbeb; border: 1px solid #fef3c7; border-radius: 12px; padding: 25px; margin: 30px 0; }
+  .info-box h4 { margin: 0 0 12px; color: #92400e; }
+  .info-box ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+  .info-box li { margin-bottom: 8px; position: relative; padding-left: 20px; }
+  .info-box li::before { content: "✔"; position: absolute; left: 0; color: #d97706; }
+
+  .faq-fare { margin-top: 50px; background: #f9fafb; padding: 30px; border-radius: 16px; }
+  .faq-item { margin-bottom: 25px; }
+  .faq-item strong { display: block; font-size: 16px; color: #111; margin-bottom: 8px; }
+  .faq-item p { font-size: 15px; color: #555; }
+
+  .sidebar-card { background: white; border: 1px solid #e5e7eb; border-radius: 16px; padding: 30px; position: sticky; top: 100px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+  .sidebar-card h4 { font-size: 20px; font-weight: 800; margin-bottom: 10px; color: #111; }
+  .sidebar-card p { font-size: 14px; color: #666; margin-bottom: 25px; }
+
+  @media (max-width: 1024px) {
+    .fare-layout { grid-template-columns: 1fr; }
+    .fare-sidebar { order: -1; margin-bottom: 40px; }
+    .sidebar-card { position: static; padding: 20px; }
+  }
+
+  /* SIDEBAR BOOKING FORM OVERRIDES */
+  .sidebar-card :global(.booking-section) { padding: 0 !important; background: transparent !important; }
+  .sidebar-card :global(.booking-container) { max-width: 100% !important; }
+  .sidebar-card :global(.booking-card) { padding: 0 !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+  .sidebar-card :global(.trip-type-selector) { margin-bottom: 20px !important; width: 100% !important; justify-content: center; }
+  .sidebar-card :global(.type-btn) { flex: 1; justify-content: center; padding: 8px 12px !important; font-size: 13px !important; }
+  .sidebar-card :global(.location-group) { grid-template-columns: 1fr !important; }
+  .sidebar-card :global(.location-divider) { width: 100% !important; height: 1px !important; padding: 0 !important; }
+  .sidebar-card :global(.dot-line) { width: 100% !important; height: 1px !important; }
+  .sidebar-card :global(.input-wrapper) { padding: 15px !important; }
+  .sidebar-card :global(.details-group) { grid-template-columns: 1fr !important; }
+  .sidebar-card :global(.submit-btn) { padding: 16px !important; font-size: 16px !important; }
+
+  /* TABLE MOBILE OPTIMIZATION */
+  @media (max-width: 768px) {
+    th, td { padding: 12px 10px; font-size: 13px; }
+    .highlight { font-size: 15px; }
+    th { font-size: 11px; }
+    .fare-hero { padding: 60px 0 40px; }
+    h1 { font-size: 28px; }
+    .subtitle { font-size: 15px; }
+  }
+</style>

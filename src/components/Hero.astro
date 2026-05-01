@@ -1,0 +1,674 @@
+---
+// Hero.astro
+// Hero.astro
+
+interface Props {
+  mobileHeroes?: any[];
+  desktopHeroes?: any[];
+  mobileHero?: any;
+  desktopHero?: any;
+  heroContents?: Array<{ title: string; subtitle: string }>;
+}
+
+const { 
+  mobileHeroes, 
+  desktopHeroes, 
+  mobileHero, 
+  desktopHero, 
+  heroContents,
+  waLink = "https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20book%20a%20cab",
+} = Astro.props;
+
+// For backward compatibility if single images are passed
+const bgMobile = mobileHeroes || (mobileHero ? [mobileHero] : []);
+const bgDesktop = desktopHeroes || (desktopHero ? [desktopHero] : []);
+---
+
+<section class="hero" aria-label="Book a premium cab in Trichy">
+  <!-- FULL BACKGROUND IMAGE -->
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-track" id="heroTrack">
+      {bgDesktop.map((desktopImg, index) => (
+        <div class="hero-slide">
+          <picture class="hero-picture">
+            <source srcset={desktopImg.srcSet.attribute} sizes="100vw" type="image/webp" />
+            <img
+              src={desktopImg.src}
+              alt="Yes Yes Cabs - Premium Taxi Service in Trichy"
+              class="hero-bg-img"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+            />
+          </picture>
+          
+          {/* Slide Content */}
+          <div class="hero-overlay"></div>
+          
+          {/* Decorative Plane & Path */}
+          <div class="plane-decoration" aria-hidden="true">
+            <svg class="plane-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+          </div>
+
+          <div class="slide-content-overlay">
+            <div class="container">
+              <div class="hero-content">
+                <h1 class="hero-title" set:html={heroContents?.[index]?.title || "Your Journey, <br /><span class='accent'>Our Priority.</span>"}>
+                </h1>
+                <p class="hero-subtitle">
+                  {heroContents?.[index]?.subtitle || "Reliable, comfortable and safe rides anytime, anywhere."}
+                </p>
+
+                {/* Pricing Table - All Slides */}
+                <div class="hero-pricing-row">
+                  <div class="hp-col">
+                    <span class="hp-name">Sedan</span>
+                    <strong class="hp-rate">₹12/km</strong>
+                  </div>
+                  <div class="hp-divider"></div>
+                  <div class="hp-col">
+                    <span class="hp-name">SUV / Ertiga</span>
+                    <strong class="hp-rate">₹15/km</strong>
+                  </div>
+                  <div class="hp-divider"></div>
+                  <div class="hp-col">
+                    <span class="hp-name">Innova</span>
+                    <strong class="hp-rate">₹18/km</strong>
+                  </div>
+                  <div class="hp-divider"></div>
+                  <div class="hp-col">
+                    <span class="hp-name">Tempo</span>
+                    <strong class="hp-rate">₹22/km</strong>
+                  </div>
+                </div>
+
+                <div class="hero-actions">
+                  <div class="btn-group">
+                    <a href={waLink} class="btn-primary" target="_blank" rel="noopener">
+                      Book Your Ride
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+    </div>
+
+    <!-- Slider Prev/Next Buttons -->
+    <button class="hero-nav hero-prev" aria-label="Previous image" id="heroPrev">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="hero-nav hero-next" aria-label="Next image" id="heroNext">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- Dot Indicators -->
+    <div class="hero-dots" id="heroDots">
+      {bgDesktop.map((_: any, i: number) => (
+        <button class={`hero-dot ${i === 0 ? 'active' : ''}`} data-index={i} aria-label={`Go to slide ${i + 1}`}></button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="hero-strip-container">
+  <div class="hero-strip" aria-hidden="true">
+    <div class="strip-track">
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Chennai</div><div class="strip-detail">₹12/km · ~5.5 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Madurai</div><div class="strip-detail">₹12/km · ~2.5 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Bangalore</div><div class="strip-detail">₹12/km · ~8 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Coimbatore</div><div class="strip-detail">₹12/km · ~4 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy Airport Taxi</div><div class="strip-detail">Fixed fare · 24/7</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Ooty</div><div class="strip-detail">₹15/km · ~5 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Tempo Traveller</div><div class="strip-detail">₹22/km · 12 seater</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Pondicherry</div><div class="strip-detail">₹12/km · ~3.5 hrs</div></div></div>
+      <!-- Duplicate for infinite scroll -->
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Chennai</div><div class="strip-detail">₹12/km · ~5.5 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Madurai</div><div class="strip-detail">₹12/km · ~2.5 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Bangalore</div><div class="strip-detail">₹12/km · ~8 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Coimbatore</div><div class="strip-detail">₹12/km · ~4 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy Airport Taxi</div><div class="strip-detail">Fixed fare · 24/7</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Ooty</div><div class="strip-detail">₹15/km · ~5 hrs</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Tempo Traveller</div><div class="strip-detail">₹22/km · 12 seater</div></div></div>
+      <div class="strip-item"><div class="strip-dot"></div><div><div class="strip-route">Trichy → Pondicherry</div><div class="strip-detail">₹12/km · ~3.5 hrs</div></div></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  :root {
+    --primary-blue: #0f172a;
+    --accent-red: #c0161c;
+    --accent-gold: #d97706;
+    --bg-light: #ffffff;
+    --text-muted: #64748b;
+  }
+
+  .hero {
+    position: relative;
+    background: var(--bg-light);
+    overflow: hidden; 
+    height: clamp(550px, 75vh, 800px);
+    z-index: 10; 
+  }
+
+  .hero-strip-container {
+    background: #ddd7ca8e; 
+    position: relative;
+    z-index: 15;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .container {
+    max-width: 1240px; 
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+  }
+  .slide-content-overlay {
+    z-index: 10;
+    min-height: 55vh; 
+    padding-top: 60px;
+    margin-bottom: 50px;
+  }
+
+  .hero-content {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 40px;
+    width: 100%;
+  }
+
+  .hero-title {
+    font-family: var(--font-head);
+    font-size: var(--fs-xxl);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff; 
+    margin: 0;
+    text-align: left; 
+    letter-spacing: -0.02em;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .hero-title :global(.accent) {
+    color: var(--red);
+    text-shadow: none;
+    display: inline;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 500;
+    color: #fff;
+    margin: 24px 0 32px 0;
+    max-width: 600px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.2);
+    padding: 8px 16px;
+    border-radius: 6px;
+  }
+
+  /* HERO PRICING ROW */
+  .hero-pricing-row {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    width: fit-content;
+    margin-bottom: 24px;
+    animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hp-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0 12px;
+  }
+  .hp-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .hp-name {
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0.9;
+  }
+  .hp-rate {
+    color: #facc15; /* Yellow */
+    font-size: 17px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ACTIONS */
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start; 
+    justify-content: flex-start;
+  }
+  .btn-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    flex: 0 1 auto;
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px -10px rgba(192, 22, 28, 0.5);
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 15px 30px -10px rgba(192, 22, 28, 0.6); }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--dark);
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    flex: 0 1 auto;
+    transition: all 0.3s;
+    border: 1px solid #eee;
+    box-shadow: 0 10px 15px -10px rgba(0, 0, 0, 0.1);
+  }
+  .btn-outline:hover { background: #f9f9f9; transform: translateY(-2px); box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.15); }
+
+  /* RIGHT SIDE - CURVED IMAGE */
+  /* RIGHT SIDE - CURVED IMAGE */
+  /* FULL BACKGROUND */
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+  }
+
+  .hero-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .slide-content-overlay {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Changed from center to flex-start for "top" alignment */
+    text-align: left; /* Changed from center to left */
+    padding-top: 80px; /* Added padding to position it near top */
+  }
+
+  .hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.5) 60%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+    z-index: 5;
+  }
+
+  /* --- HERO NAV BUTTONS --- */
+  .hero-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    background: transparent;
+    border: none;
+    color: #fff;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.25s;
+    opacity: 0.7;
+  }
+  .hero-nav:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.2);
+  }
+  .hero-prev { left: 10px; }
+  .hero-next { right: 10px; }
+
+  /* --- DOT/PILL INDICATORS --- */
+  .hero-dots {
+    position: absolute;
+    bottom: 25px;
+    right: 40px; /* Moved to right like Red Taxi */
+    z-index: 100;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .hero-dot {
+    width: 24px; /* Pill shape */
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.4);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s, scale 0.3s;
+  }
+  .hero-dot.active {
+    background: #c0161c;
+    width: 32px;
+    scale: 1.1;
+  }
+  @media (max-width: 768px) {
+    .hero-dots { right: 50%; transform: translateX(50%); bottom: 15px; }
+    .hero-nav { width: 40px; height: 40px; display: none; /* Hide arrows on mobile for cleaner look */ }
+    
+    .hero-title { font-size: clamp(32px, 10vw, 48px); }
+    .hero-subtitle { font-size: 16px; margin: 16px 0 24px; padding: 0 10px; }
+    
+    .hero-pricing-row { 
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      padding: 6px 12px;
+      gap: 0;
+      width: fit-content;
+      max-width: 100%;
+      margin-left: 0;
+      margin-right: auto;
+    }
+    .hp-col { padding: 0 4px; flex: 1; }
+    .hp-divider { display: block; height: 22px; opacity: 0.15; }
+    .hp-name { font-size: 10px; }
+    .hp-rate { font-size: 13px; }
+    
+    .hero-actions { 
+      gap: 10px; 
+    }
+    .btn-primary, .btn-outline { 
+      padding: 12px 8px; 
+      font-size: 13px; 
+      gap: 6px;
+      white-space: nowrap;
+      justify-content: center;
+    }
+    .btn-primary svg, .btn-outline svg { 
+      width: 14px; 
+      height: 14px; 
+    }
+  }
+  
+  /* Desktop Left Alignment removed - now base behavior */
+
+  .path-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .path-svg path {
+    stroke: var(--accent-red); /* Changed to red for branding */
+    opacity: 0.2;
+  }
+
+  .plane-decoration {
+    position: absolute;
+    top: 15%;
+    right: 15%;
+    z-index: 6; /* Just above the overlay but behind content */
+    opacity: 0.15;
+    pointer-events: none;
+    transform: rotate(-15deg);
+  }
+
+  .plane-icon {
+    width: 120px;
+    height: 120px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* Hero Strip Styles */
+
+  /* Hero Strip */
+  .hero-strip {
+    position: relative;
+    z-index: 2;
+    height: 62px;
+    background: transparent;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .strip-track { 
+    display: flex; 
+    align-items: center; 
+    white-space: nowrap; 
+    animation: scrollx 35s linear infinite; 
+  }
+  .strip-item { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 0 40px; 
+    border-right: 1px solid rgba(0,0,0,0.05); 
+  }
+  .strip-dot { 
+    width: 6px; 
+    height: 6px; 
+    border-radius: 50%; 
+    background: #c0161c; /* Changed to brand red */
+    flex-shrink: 0; 
+    box-shadow: 0 0 10px rgba(192, 22, 28, 0.4);
+  }
+  .strip-route {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: 0.02em;
+  }
+  .strip-detail {
+    font-size: 11px;
+    font-weight: 500;
+    color: #666666;
+    margin-top: 1px;
+  }
+  @keyframes scrollx { 
+    from { transform: translateX(0); } 
+    to { transform: translateX(-50%); } 
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .container { padding: 0 30px; }
+    .hero-layout { gap: 40px; }
+    .image-mask { height: 600px; width: 100%; border-radius: 40px; }
+  }
+
+  @media (max-width: 1024px) {
+    .hero-layout {
+      width: 100%;
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    
+    .hero-text-side {
+      align-items: center;
+    }
+
+    .hero-form-wrapper {
+      margin: 0 auto;
+    }
+
+    .hero-image-side {
+      justify-content: center;
+      height: 400px;
+      margin-bottom: 20px;
+      position: relative; /* Not absolute on mobile */
+      width: 100%;
+      z-index: 1;
+    }
+
+    .image-mask {
+      width: 100%;
+      right: 0;
+      border-radius: 40px;
+      height: 400px;
+      position: relative;
+    }
+
+    .plane-decoration {
+      display: none;
+    }
+
+    .hero-description {
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding-top: 40px; }
+    .hero-title { font-size: 42px; }
+    .hero-description { font-size: 16px; }
+    .hero-form-wrapper { border-radius: 20px; }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('heroTrack') as HTMLElement | null;
+    const slides = Array.from(document.querySelectorAll('.hero-bg .hero-picture')) as HTMLElement[];
+    const dots = Array.from(document.querySelectorAll('.hero-dot')) as HTMLElement[];
+    const prevBtn = document.getElementById('heroPrev') as HTMLButtonElement | null;
+    const nextBtn = document.getElementById('heroNext') as HTMLButtonElement | null;
+    const heroSection = document.querySelector('.hero') as HTMLElement | null;
+
+    if (!track || slides.length <= 1) {
+      if (prevBtn) prevBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+      return;
+    }
+
+    let currentIndex = 0;
+    let autoTimer: ReturnType<typeof setInterval>;
+
+    function updateSlider() {
+      if (!track) return;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      
+      // Update dots
+      dots.forEach((dot, i) => {
+        if (i === currentIndex) dot.classList.add('active');
+        else dot.classList.remove('active');
+      });
+    }
+
+    function goTo(index: number) {
+      currentIndex = (index + slides.length) % slides.length;
+      updateSlider();
+    }
+
+    function startAuto() {
+      stopAuto(); 
+      autoTimer = setInterval(() => goTo(currentIndex + 1), 3000);
+    }
+
+    function stopAuto() {
+      clearInterval(autoTimer);
+    }
+
+    startAuto();
+
+    prevBtn?.addEventListener('click', () => { stopAuto(); goTo(currentIndex - 1); startAuto(); });
+    nextBtn?.addEventListener('click', () => { stopAuto(); goTo(currentIndex + 1); startAuto(); });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => { stopAuto(); goTo(i); startAuto(); });
+    });
+
+    // Pause on hover
+    heroSection?.addEventListener('mouseenter', stopAuto);
+    heroSection?.addEventListener('mouseleave', startAuto);
+  });
+</script>

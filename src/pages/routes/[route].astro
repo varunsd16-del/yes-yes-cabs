@@ -1,0 +1,547 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingForm from '../../components/BookingForm.astro';
+
+import imgHero1 from '../../assets/images/hero/yesyescabs-taxi-booking-service-trichy.webp';
+
+const mobileHero = await getImage({ 
+  src: imgHero1, 
+  format: 'webp', 
+  width: 960, 
+  quality: 85 
+});
+
+const desktopHero = await getImage({ 
+  src: imgHero1, 
+  format: 'webp', 
+  widths: [640, 960, 1280, 1600, 1920],
+  sizes: "100vw",
+  quality: 85 
+});
+
+const preloadedHero = {
+  src: desktopHero.src,
+  srcset: desktopHero.srcSet.attribute,
+  sizes: "100vw"
+};
+
+// 1. THE DATABASE: Astro uses this to generate all your SEO pages automatically
+export function getStaticPaths() {
+  const allRoutes = [
+    { 
+      slug: 'trichy-to-chennai', to: 'Chennai', km: 330, hrs: '5.5', sedan: 12, innova: 18, tempo: 22,
+      content: "Traveling from Trichy to Chennai? Our outstation cab service provides a seamless 330km journey along the GST Road (NH45). Whether you're heading to the Egmore, Central Railway Station, or the Chennai Airport (MAA), we ensure a comfortable ride. The route features excellent bypasses at Villupuram and Chengalpattu, making the drive smooth. Our drivers are well-versed with the night-time traffic patterns of Chennai, ensuring you reach your destination safely and on time. We provide both one-way drops and round trips with multiple stop options for food at high-quality highway plazas."
+    },
+    { 
+      slug: 'trichy-to-madurai', to: 'Madurai', km: 140, hrs: '2.5', sedan: 12, innova: 18, tempo: 22,
+      content: "Heading to the Temple City? The Trichy to Madurai route is one of our most frequent journeys. Spanning 140km of well-maintained highway, the trip takes just under 2.5 hours. Ideal for pilgrims visiting the Meenakshi Amman Temple or business travelers heading to the industrial hubs. We offer flexible pickup from anywhere in Trichy and immediate drops at Madurai junction or airport. Our competitive ₹12/km rate for Sedans makes this the most economical way to travel between these two historic cities without the hassle of bus schedules."
+    },
+    { 
+      slug: 'trichy-to-coimbatore', to: 'Coimbatore', km: 215, hrs: '4.5', sedan: 12, innova: 18, tempo: 22,
+      content: "The journey from Trichy to Coimbatore (Manchester of South India) covers 215km through the heart of Tamil Nadu's industrial corridor. Passing through Karur and Palladam, our experienced drivers ensure a steady pace despite the busy truck traffic. Perfect for corporate travelers, students at Coimbatore's universities, or families heading to Isha Yoga Center. Our AC fleet ensures you stay fresh even during the daytime heat of the central plains. We provide dedicated Innova Crysta rentals for groups of 6-7 people for maximum comfort on this 4.5-hour drive."
+    },
+    { 
+      slug: 'trichy-to-bangalore', to: 'Bangalore', km: 480, hrs: '8', sedan: 12, innova: 18, tempo: 22,
+      content: "Planning a trip from Trichy to Bangalore? Our inter-city taxi service offers a comfortable 480km ride via Namakkal, Salem, and Hosur. Ideal for IT professionals, students, and families relocating or visiting the Garden City. We ensure our vehicles are equipped with fast-tags for seamless toll crossings at Krishnagiri and Electronic City flyovers. Our drivers are experienced with the Bangalore city traffic and can drop you directly at Majestic, Indiranagar, Koramangala, or the Kempegowda International Airport (BLR)."
+    },
+    { 
+      slug: 'trichy-to-pondicherry', to: 'Pondicherry', km: 200, hrs: '3.5', sedan: 12, innova: 18, tempo: 22,
+      content: "Experience a relaxing drive from the heart of Tamil Nadu to the French Riviera of the East. The 200km route from Trichy to Pondicherry via Jayankondam and Cuddalore is perfect for a weekend getaway. Our AC cabs provide a dust-free, cool environment throughout the 3.5-hour journey. Whether you're heading to Auroville, the Rock Beach, or the White Town, we provide doorstep drops. We also offer specialized round-trip packages for tourists looking to explore Pondicherry's heritage sites with a reliable local chauffeur."
+    },
+    { 
+      slug: 'trichy-to-ooty', to: 'Ooty', km: 260, hrs: '6.5', sedan: 12, innova: 18, tempo: 22,
+      content: "Escape to the 'Queen of Hill Stations' with our premium Trichy to Ooty taxi service. This 260km journey takes you through the scenic plains into the winding hairpin bends of the Nilgiris. Our drivers are specifically trained for hill-station driving, ensuring maximum safety on the steep climbs. Perfect for honeymooners and families. We offer Innova Crysta and Tempo Travellers for larger groups. The route via Mettupalayam and Coonoor offers breathtaking views, and we are happy to make stops for photos and tea at the mountain overlooks."
+    },
+    { 
+      slug: 'trichy-to-kodaikanal', to: 'Kodaikanal', km: 200, hrs: '4.5', sedan: 12, innova: 18, tempo: 22,
+      content: "Escape to the 'Princess of Hill Stations' with our reliable Trichy to Kodaikanal cab service. The 200km journey via Dindigul and the scenic Batlagundu ghat road offers breathtaking valley views. Our drivers are well-versed with mountain driving and can suggest the best viewpoints like Silver Cascade Falls on the way up. Perfect for honeymooners or families looking for a cool mountain retreat. We offer flexible pickup from any location in Trichy, including the airport and railway junction.",
+      tips: "Book an early morning departure (around 5 AM) from Trichy to reach Kodaikanal before the afternoon fog sets in. This also helps you avoid the tourist rush at the check-post.",
+      stops: "Batlagundu (for breakfast), Silver Cascade Falls, and the Rat Tail Falls viewpoint."
+    },
+    { 
+      slug: 'trichy-to-kumbakonam', to: 'Kumbakonam', km: 90, hrs: '2', sedan: 12, innova: 18, tempo: 22,
+      content: "Kumbakonam, the 'Temple Town', is just a short 90km drive from Trichy. Our taxi service provides a smooth ride through the lush green fields of the Cauvery delta. Ideal for pilgrims visiting the Adi Kumbeswarar or Sarangapani temples. Our drivers know the exact routes to all Navagraha temples surrounding the town, ensuring you complete your darshan efficiently. We provide both one-way drops and specialized day-trip packages for temple tours.",
+      tips: "If you're planning a temple tour, start early as many temples close between 12:30 PM and 4:00 PM. Our drivers can help plan your visit to maximize darshan time.",
+      stops: "Thanjavur Big Temple (if taking the highway), and local coffee stops for the famous Kumbakonam Degree Coffee."
+    },
+    { 
+      slug: 'trichy-to-rameswaram', to: 'Rameswaram', km: 230, hrs: '4.5', sedan: 12, innova: 18, tempo: 22,
+      content: "Embark on a sacred journey from Trichy to Rameswaram. The 230km drive takes you through the scenic coastal roads of Ramanathapuram. The highlight of the trip is crossing the iconic Pamban Bridge, offering a stunning view of the Indian Ocean. Our drivers are familiar with the 22 holy theerthams and the Ramanathaswamy Temple rituals, assisting you with parking and local guidance. We offer premium AC cabs for a comfortable pilgrimage experience.",
+      tips: "Carry an extra set of clothes if you plan to take the holy dip in the 22 Theerthams. Most pilgrims prefer arriving in Rameswaram by early afternoon to complete darshan by evening.",
+      stops: "Pamban Bridge (mandatory photo stop), Ramanathapuram Palace, and local seafood joints."
+    },
+    { 
+      slug: 'trichy-to-velankanni', to: 'Velankanni', km: 155, hrs: '3.5', sedan: 12, innova: 18, tempo: 22,
+      content: "Travel to the 'Lourdes of the East' with our dedicated Trichy to Velankanni taxi service. The 155km journey via Thanjavur and Tiruvarur is smooth and well-maintained. Perfect for families visiting the Basilica of Our Lady of Good Health. Our drivers ensure a peaceful ride, allowing you to arrive refreshed for your prayers. We offer both one-way drops for stay-overs and round-trip packages for quick visits.",
+      tips: "The church area can get very crowded on weekends and during the annual feast in September. Booking your cab in advance is highly recommended for these peak periods.",
+      stops: "Thanjavur (for a quick break) and the Tiruvarur Thyagaraja Temple view."
+    },
+    { 
+      slug: 'trichy-to-thanjavur', to: 'Thanjavur', km: 60, hrs: '1.5', sedan: 12, innova: 18, tempo: 22,
+      content: "The short 60km drive from Trichy to Thanjavur is a journey through the historical heart of the Chola Empire. Visit the Brihadeeswara Temple (Big Temple), a UNESCO World Heritage site, without the stress of public transport. Our cabs provide a quick and comfortable transfer, ideal for history buffs and tourists on a tight schedule. We also provide half-day and full-day rentals for exploring the Thanjavur Royal Palace and local handicraft centers.",
+      tips: "Visit the Big Temple during the 'Golden Hour' (late afternoon) for the best photography and to avoid the mid-day heat on the stone floors.",
+      stops: "Local Thanjavur doll making centers and silk weaving units."
+    },
+    { 
+      slug: 'trichy-to-salem', to: 'Salem', km: 140, hrs: '3', sedan: 12, innova: 18, tempo: 22,
+      content: "Heading to the 'Steel City'? Our Trichy to Salem cab service offers a fast and safe 140km ride via Namakkal. Perfect for business travelers, textile merchants, and students. The road is a well-paved 4-lane highway, allowing for a steady and comfortable pace. Our drivers are professional and punctual, ensuring you reach your meetings or connections on time. We also offer group travel options in Innovas and Tempo Travellers.",
+      tips: "Salem is a major junction for Yercaud. If you're heading to the hills, let us know and we can provide a driver experienced in hill-station maneuvers.",
+      stops: "Namakkal Anjaneyar Temple and the various highway food plazas near Rasipuram."
+    },
+    { 
+      slug: 'trichy-to-tirunelveli', to: 'Tirunelveli', km: 290, hrs: '5', sedan: 12, innova: 18, tempo: 22,
+      content: "The 290km journey from Trichy to Tirunelveli takes you through the southern heartland of Tamil Nadu. Our outstation taxi service provides a seamless ride along the NH44 highway. Ideal for visiting the Nellaiappar Temple or heading further south to Kanyakumari. We ensure our cars are in top condition for this 5-hour drive, with functioning AC and comfortable seating. Our drivers are familiar with the best pit-stops for authentic southern cuisine.",
+      tips: "Don't forget to try the famous 'Iruttu Kadai Halwa' near the Nellaiappar Temple. It usually opens in the evening and is a must-buy souvenir.",
+      stops: "Madurai bypass food courts and the Kovilpatti peanut candy (kadalamittai) stalls."
+    },
+    { 
+      slug: 'trichy-to-munnar', to: 'Munnar', km: 250, hrs: '6', sedan: 12, innova: 18, tempo: 22,
+      content: "Embark on a scenic drive from the plains of Trichy to the tea estates of Munnar. This 250km journey into the Western Ghats is one of our most popular tourist routes. The climb offers spectacular views of waterfalls and lush forests. Our drivers are specially trained for the Kerala ghat roads and possess all necessary inter-state permits. We provide spacious SUVs like Innova Crysta, ensuring your group has enough room for both comfort and luggage on this long mountain drive.",
+      tips: "Ensure you have your ID proof handy for the inter-state border check-post. We take care of the Kerala State permit, but passenger ID is mandatory.",
+      stops: "Cheeyappara Waterfalls, Valara Waterfalls, and local tea museum outlets."
+    },
+    { 
+      slug: 'trichy-to-yercaud', to: 'Yercaud', km: 170, hrs: '4', sedan: 12, innova: 18, tempo: 22,
+      content: "Discover the 'Jewel of the South' with a comfortable cab from Trichy to Yercaud. The 170km drive via Salem includes a thrilling 20-hairpin bend climb with amazing views of the valley. Our professional drivers handle the ghat road with ease, allowing you to relax and enjoy the scenery. Perfect for a quick weekend escape or a corporate retreat. We offer doorstep pickup from Trichy and can also provide a full-day sightseeing guide in Yercaud.",
+      tips: "The hairpin bends can be dizzying for some. We recommend keeping some light snacks and water, and asking the driver to go slow if you're prone to motion sickness.",
+      stops: "Salem for a quick meal and the various viewpoints along the 20-hairpin bend road."
+    },
+];
+
+  return allRoutes.map((routeData) => ({
+    params: { route: routeData.slug },
+    props: { routeData },
+  }));
+}
+
+// 2. EXTRACT DATA FOR THE CURRENT PAGE
+const { routeData } = Astro.props;
+const phone = '+919894144500';
+const phone1 = '+919894144500';
+const phone2 = '+919943358611';
+const displayPhone1 = '+91 98941 44500';
+const displayPhone2 = '+91 99433 58611';
+const waLink = `https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20book%20a%20cab%20from%20Trichy%20to%20${routeData.to}`;
+
+// 3. DYNAMIC SEO GENERATION (This is how you rank #1)
+const seoTitle = `Trichy to ${routeData.to} Drop Taxi | Cab Fare ₹${routeData.sedan}/km | YES YES Cabs`;
+const seoDesc = `Book reliable outstation cabs from Trichy to ${routeData.to}. ${routeData.km}km journey in ~${routeData.hrs} hours. Verified drivers, AC Sedans & Innovas. Zero hidden charges. Call +91 98941 44500.`;
+const seoKeywords = `trichy to ${routeData.to.toLowerCase()} cab, taxi from trichy to ${routeData.to.toLowerCase()}, trichy to ${routeData.to.toLowerCase()} drop taxi, outstation cab trichy to ${routeData.to.toLowerCase()}, trichy to ${routeData.to.toLowerCase()} innova fare, tempo traveller trichy to ${routeData.to.toLowerCase()}`;
+
+// 4. DYNAMIC SCHEMA (Tells Google EXACTLY what this trip costs)
+const routeSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": `Outstation Cab: Trichy to ${routeData.to}`,
+  "description": `One-way and round-trip taxi service from Trichy to ${routeData.to}. Distance: ${routeData.km}km.`,
+  "image": desktopHero.src,
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "INR",
+    "price": routeData.km * routeData.sedan, // Rough estimated total fare for Google Shopping/Snippets!
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "YES YES Cabs"
+    }
+  }
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": `Taxi from Trichy to ${routeData.to}`,
+  "description": `Professional outstation cab service from Trichy to ${routeData.to}. Distance: ${routeData.km}km.`,
+  "areaServed": "Tamil Nadu",
+  "provider": {
+    "@type": "TaxiService",
+    "name": "Yes Yes Cabs"
+  }
+};
+
+// 5. PROCESS CONTENT FOR BETTER READABILITY
+const contentParagraphs = routeData.content.split('. ').map(s => s.trim()).filter(s => s.length > 0);
+const firstHalf = contentParagraphs.slice(0, Math.ceil(contentParagraphs.length / 2));
+const secondHalf = contentParagraphs.slice(Math.ceil(contentParagraphs.length / 2));
+---
+
+<BaseLayout 
+  title={seoTitle} 
+  description={seoDesc} 
+  keywords={seoKeywords} 
+  canonical={`/routes/${routeData.slug}`} 
+  schema={routeSchema} 
+  serviceSchema={serviceSchema}
+  preloadImage={preloadedHero}
+  type="article"
+  ogImageAlt={`Cab service from Trichy to ${routeData.to} - One-way drop and round trip taxis`}
+>
+
+  <section class="hero">
+    <div class="hero-bg">
+      <picture>
+        <source media="(max-width: 768px)" srcset={mobileHero.src} type="image/webp" />
+        <source media="(min-width: 769px)" srcset={desktopHero.srcSet.attribute} sizes="100vw" type="image/webp" />
+        <img 
+          src={desktopHero.src} 
+          alt={`${routeData.to} outstation cab`} 
+          class="hero-bg-img" 
+          aria-hidden="true" 
+          fetchpriority="high" 
+          loading="eager"
+          decoding="sync"
+        />
+      </picture>
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <div class="hero-content container">
+      <div class="hero-text fadeup">
+        <div class="hero-tag">
+          <span class="tag-dot"></span>
+          <span>Outstation Cab Service</span>
+        </div>
+        <h1>Taxi from <span>Trichy</span><br>to <span>{routeData.to}</span></h1>
+        <p class="hero-sub">Fast, safe, and comfortable outstation rides. Verified drivers and strictly no hidden charges.</p>
+        
+        <div class="route-stats">
+          <div class="rs-item"><strong>{routeData.km} km</strong><span>Distance</span></div>
+          <div class="rs-div"></div>
+          <div class="rs-item"><strong>~{routeData.hrs} hrs</strong><span>Travel Time</span></div>
+        </div>
+
+        <div class="hero-action-btns">
+          <a href={waLink} class="btn-action btn-wa" target="_blank" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.096.54 4.07 1.486 5.788L0 24l6.395-1.467A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.724.854.87-3.638-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+            <div class="btn-text"><span>WhatsApp us</span><strong>{displayPhone1}</strong></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BookingForm />
+
+  <section class="section bg-white">
+    <div class="container">
+      <div class="text-center" style="max-width: 700px; margin: 0 auto; margin-bottom: 40px;">
+        <p class="tag">Transparent Fares</p>
+        <h2 class="sec-title">Trichy to {routeData.to} Taxi Fare</h2>
+        <p class="sec-sub">We offer competitive, fixed per-kilometer rates for your journey. Choose the perfect vehicle for your family or group.</p>
+      </div>
+
+      <div class="transparency-matrix" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px;">
+        <!-- Sedan -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+          <div style="background: #fef2f2; padding: 20px; text-align: center; border-bottom: 1px solid #fee2e2;">
+            <h3 style="font-size: 20px; font-weight: 800; color: #111; margin-bottom: 4px;">Sedan (AC)</h3>
+            <span style="font-size: 13px; color: #6b7280; font-weight: 600;">Dzire / Etios · 4 Seats</span>
+            <div style="font-size: 38px; font-weight: 900; color: #c0161c; margin-top: 12px;">₹{routeData.sedan}<span style="font-size: 16px; font-weight: 600; opacity: 0.8;">/km</span></div>
+          </div>
+          <div style="padding: 20px;">
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #374151; display:flex; flex-direction:column; gap:12px;">
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Base Fare</span> <strong>₹{routeData.sedan} per km</strong></li>
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Driver Batta</span> <strong>₹400 / day</strong></li>
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Toll Charges</span> <strong>At Actuals (Fastag)</strong></li>
+              <li style="display:flex; justify-content:space-between; color: #059669;"><span>Surge Pricing</span> <strong>NO SURGE 🔥</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Innova -->
+        <div style="background: white; border: 2px solid #c0161c; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(192,22,28,0.15); transform: scale(1.02); position: relative;">
+          <div style="position: absolute; top:0; left:0; right:0; background:#c0161c; color:white; font-size:11px; font-weight:800; text-align:center; padding:4px; text-transform:uppercase; letter-spacing:1px;">Most Popular for Families</div>
+          <div style="background: #fffafa; padding: 30px 20px 20px; text-align: center; border-bottom: 1px solid #fee2e2;">
+            <h3 style="font-size: 20px; font-weight: 800; color: #111; margin-bottom: 4px;">Innova (AC)</h3>
+            <span style="font-size: 13px; color: #6b7280; font-weight: 600;">Full Size SUV · 7 Seats</span>
+            <div style="font-size: 38px; font-weight: 900; color: #c0161c; margin-top: 12px;">₹{routeData.innova}<span style="font-size: 16px; font-weight: 600; opacity: 0.8;">/km</span></div>
+          </div>
+          <div style="padding: 20px;">
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #374151; display:flex; flex-direction:column; gap:12px;">
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Base Fare</span> <strong>₹{routeData.innova} per km</strong></li>
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Driver Batta</span> <strong>₹500 / day</strong></li>
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Toll Charges</span> <strong>At Actuals (Fastag)</strong></li>
+              <li style="display:flex; justify-content:space-between; color: #059669;"><span>Surge Pricing</span> <strong>NO SURGE 🔥</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tempo -->
+        <div style="background: white; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+          <div style="background: #fef2f2; padding: 20px; text-align: center; border-bottom: 1px solid #fee2e2;">
+            <h3 style="font-size: 20px; font-weight: 800; color: #111; margin-bottom: 4px;">Tempo (AC)</h3>
+            <span style="font-size: 13px; color: #6b7280; font-weight: 600;">Force Traveller · 12 Seats</span>
+            <div style="font-size: 38px; font-weight: 900; color: #c0161c; margin-top: 12px;">₹{routeData.tempo}<span style="font-size: 16px; font-weight: 600; opacity: 0.8;">/km</span></div>
+          </div>
+          <div style="padding: 20px;">
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px; color: #374151; display:flex; flex-direction:column; gap:12px;">
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Base Fare</span> <strong>₹{routeData.tempo} per km</strong></li>
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Driver Batta</span> <strong>₹600 / day</strong></li>
+              <li style="display:flex; justify-content:space-between; border-bottom: 1px solid #eee; padding-bottom:8px;"><span>Toll Charges</span> <strong>At Actuals (Fastag)</strong></li>
+              <li style="display:flex; justify-content:space-between; color: #059669;"><span>Surge Pricing</span> <strong>NO SURGE 🔥</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="transparency-alert" style="background: #fffbeb; border: 1px solid #fde68a; border-left: 6px solid #f59e0b; padding: 24px; border-radius: 12px; margin-bottom: 60px;">
+        <h4 style="margin: 0 0 16px 0; color: #b45309; font-size: 18px; display:flex; align-items:center; gap:10px; font-weight: 800;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          The YES YES Transparency Promise
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+          <div style="display:flex; align-items:center; gap:8px; font-size: 14px; color: #78350f; font-weight: 600;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            No Hidden Tolls
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size: 14px; color: #78350f; font-weight: 600;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            No Surge Pricing
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size: 14px; color: #78350f; font-weight: 600;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            Guaranteed Pickup
+          </div>
+        </div>
+        <p style="margin:0; font-size: 14px; color: #78350f; line-height: 1.6; border-top: 1px solid rgba(180, 83, 9, 0.1); padding-top: 16px;">
+          <strong>Accurate Estimates:</strong> Use our <a href="/trichy-taxi-fare-calculator" style="color: #c0161c; font-weight: 800; text-decoration: underline;">Taxi Fare Calculator</a> to get an instant, all-inclusive quote for your journey.
+        </p>
+      </div>
+  {routeData.content && (
+    <section class="section" style="padding: 0 0 80px;">
+      <div class="container" style="max-width: 800px; margin: 0 auto; line-height: 1.8; color: #444; font-size: 16px;">
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);">
+          <h2 style="font-size: 28px; font-weight: 800; color: #111; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Trip Overview
+          </h2>
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <p style="font-size: 18px; color: #374151; line-height: 1.8; margin: 0;">{firstHalf.join('. ')}.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; background: #f8fafc; border-radius: 12px; padding: 24px; border: 1px dashed #cbd5e1;">
+              <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div><strong style="display: block; font-size: 14px; color: #111;">Direct Drop</strong><span style="font-size: 12px; color: #64748b;">Door-to-door service</span></div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div><strong style="display: block; font-size: 14px; color: #111;">On-Time Guarantee</strong><span style="font-size: 12px; color: #64748b;">No waiting policy</span></div>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c0161c" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <div><strong style="display: block; font-size: 14px; color: #111;">Safety First</strong><span style="font-size: 12px; color: #64748b;">GPS tracked cabs</span></div>
+              </div>
+            </div>
+
+            <p style="font-size: 18px; color: #374151; line-height: 1.8; margin: 0;">{secondHalf.join('. ')}.</p>
+          </div>
+
+          {(routeData.tips || routeData.stops) && (
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; border-top: 1px solid #eee; padding-top: 40px;">
+              {routeData.tips && (
+                <div style="background: #fdf2f2; border-radius: 12px; padding: 24px;">
+                  <h4 style="color: #c0161c; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    Pro Travel Tips
+                  </h4>
+                  <p style="font-size: 14px; color: #4b5563; line-height: 1.6;">{routeData.tips}</p>
+                </div>
+              )}
+              {routeData.stops && (
+                <div style="background: #f0fdf4; border-radius: 12px; padding: 24px;">
+                  <h4 style="color: #166534; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Popular Stops
+                  </h4>
+                  <p style="font-size: 14px; color: #166534; line-height: 1.6;">{routeData.stops}</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container faq-wrap">
+      <p class="tag">Trip Information</p>
+      <h2 class="sec-title">Frequently asked about this route</h2>
+      
+      <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
+        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <button class="faq-q" aria-expanded="false">
+            <span itemprop="name">What is the distance from Trichy to {routeData.to} by road?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">The total driving distance from Tiruchirappalli to {routeData.to} is approximately {routeData.km} kilometers. With our experienced highway drivers, the journey usually takes around {routeData.hrs} hours depending on traffic conditions.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <button class="faq-q" aria-expanded="false">
+            <span itemprop="name">How much does a cab cost from Trichy to {routeData.to}?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">Our outstation cab fares are highly competitive. A 4-seater AC Sedan costs ₹{routeData.sedan}/km, while a 7-seater AC Innova is priced at ₹{routeData.innova}/km. Toll charges and driver beta may apply extra. Contact us on WhatsApp for an exact, all-inclusive quote.</p>
+          </div>
+        </div>
+
+        <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+          <button class="faq-q" aria-expanded="false">
+            <span itemprop="name">Do you provide one-way drop taxis to {routeData.to}?</span>
+            <svg class="faq-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a" hidden itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+            <p itemprop="text">Yes! YES YES Cabs provides both one-way drop taxis and round-trip outstation cabs from Trichy to {routeData.to}. You only pay for the drop if you book a one-way trip. For more details on our services, read our <a href="/blog/taxi-in-trichy">complete guide to taxi in Trichy</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+/* ════════════════════════════════════
+   HERO OVERRIDES
+════════════════════════════════════ */
+.hero { position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg-img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-bg-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0.1) 100%); }
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.hero-text { color: #fff; max-width: 700px; display: flex; flex-direction: column; align-items: center; }
+.hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border: 0.5px solid rgba(255,255,255,0.25); border-radius: 50px; padding: 4px 12px; margin-bottom: 16px; font-size: 12px; font-weight: 600; }
+.tag-dot { width: 6px; height: 6px; border-radius: 50%; background: #ffd84d; }
+
+h1 { font-size: clamp(38px, 4.5vw, 56px); font-weight: 800; line-height: 1.1; margin-bottom: 16px; text-shadow: 0 4px 20px rgba(0,0,0,0.5); color: #ffffff !important; }
+h1 span { color: #ffd84d !important; }
+.hero-sub { font-size: 16px; color: rgba(255,255,255,0.9); margin-bottom: 24px; line-height: 1.5; }
+
+.route-stats { 
+  display: flex; 
+  align-items: center; 
+  background: rgba(255,255,255,0.1); 
+  border: 1px solid rgba(255,255,255,0.2); 
+  border-radius: 12px; 
+  padding: 14px 20px; 
+  margin-bottom: 24px; 
+  width: fit-content; 
+  gap: 20px; 
+  backdrop-filter: blur(8px); 
+}
+.rs-item text-align: center; }
+.rs-item strong { display: block; font-size: 20px; color: #fff; font-weight: 800; }
+.rs-item span { font-size: 11px; color: rgba(255,255,255,0.75); text-transform: uppercase; letter-spacing: 0.5px;}
+.rs-div { width: 1px; height: 34px; background: rgba(255,255,255,0.25); }
+
+/* BUTTONS */
+.hero-action-btns { display: flex; gap: 12px; width: 100%; justify-content: center; }
+.btn-action { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 12px; color: #fff; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-red { background: #c0161c; box-shadow: 0 4px 15px rgba(192,22,28,0.3); border: 1px solid rgba(255,255,255,0.1); }
+.btn-wa { background: #25D366; box-shadow: 0 4px 15px rgba(37,211,102,0.3); border: 1px solid rgba(255,255,255,0.1); }
+.btn-action:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+.btn-text { text-align: left; line-height: 1.2; }
+.btn-text span { display: block; font-size: 11px; opacity: 0.9; margin-bottom: 2px; }
+.btn-text strong { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+.hero-form { display: flex; justify-content: flex-end; }
+@media (min-width:1024px) { .hero-form { margin-right: -80px; } }
+
+/* ════════════════════════════════════
+   FARE GRID
+════════════════════════════════════ */
+.fare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fare-card { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 16px; padding: 24px; text-align: center; }
+.fc-featured { background: #c0161c; border-color: #c0161c; color: white; transform: scale(1.05); box-shadow: 0 10px 30px rgba(192,22,28,0.2); }
+.fc-top h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.fc-featured .fc-top h3 { color: white; }
+.fc-top span { font-size: 12px; color: var(--gray, #6b7280); font-weight: 500; }
+.fc-featured .fc-top span { color: rgba(255,255,255,0.8); }
+.fc-price { font-size: 36px; font-weight: 800; color: #c0161c; margin: 16px 0; }
+.fc-featured .fc-price { color: #ffd84d; }
+.fc-price span { font-size: 16px; font-weight: 500; opacity: 0.7; }
+.fare-card p { font-size: 13px; color: var(--gray, #6b7280); line-height: 1.6; }
+.fc-featured p { color: rgba(255,255,255,0.9); }
+
+/* ════════════════════════════════════
+   FAQ & UTILS
+════════════════════════════════════ */
+.bg-white { background: #ffffff; }
+.faq-wrap { max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid #e5e7eb; }
+.faq-item:first-child { border-top: 1px solid #e5e7eb; }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background: none; border: none; cursor: pointer; font-size: 16px; font-weight: 600; color: #1a1a1a; text-align: left; gap: 16px; }
+.faq-q:hover { color: #c0161c; }
+.faq-icon { flex-shrink: 0; transition: transform 0.2s; color: #6b7280; }
+.faq-q[aria-expanded="true"] .faq-icon { transform: rotate(180deg); }
+.faq-a { padding: 0 0 20px; }
+.faq-a p { font-size: 14px; color: #4b5563; line-height: 1.7; }
+@keyframes fadeup { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.fadeup { animation: fadeup 0.5s ease both; }
+.fadeup-2 { animation-delay: 0.15s; }
+
+/* ════════════════════════════════════
+   MOBILE VIEW
+════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero-bg, .hero-bg-overlay { bottom: auto; height: 650px; }
+  .hero-bg-img { object-position: bottom center !important; }
+  .hero-bg-overlay { background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.95) 100%); }
+  
+  .hero-content { display: contents; }
+  .hero-text { order: 1; padding: 40px 16px 30px; position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hero-form { order: 2; margin: 0 !important; width: 100%; background: #ffffff; padding: 30px 16px; box-sizing: border-box; display: flex; justify-content: center; position: relative; z-index: 10; }
+  .hero-form > * { width: 100%; max-width: 450px; }
+  .hero-form :global(form) { max-width: 100%; }
+
+  h1 { font-size: 32px; text-align: center; }
+  .route-stats { width: fit-content; padding: 10px 16px; gap: 20px; margin-bottom: 20px; }
+  .rs-item strong { font-size: 18px; }
+  
+  .hero-action-btns { width: 100%; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; }
+  .btn-action { width: fit-content; min-width: 200px; padding: 8px 16px; justify-content: center; }
+  .btn-action svg { width: 18px; height: 18px; }
+  .btn-text { text-align: left; }
+  .btn-text span { font-size: 10px; margin-bottom: 0px; }
+  .btn-text strong { font-size: 13px; }
+
+  .fare-grid { grid-template-columns: 1fr; gap: 16px; }
+  .fc-featured { transform: none; }
+}
+</style>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    const answer   = btn.nextElementSibling;
+    
+    // Close all other FAQs first (Accordion style)
+    document.querySelectorAll('.faq-q').forEach(otherBtn => {
+      if (otherBtn !== btn) {
+        otherBtn.setAttribute('aria-expanded', 'false');
+        if(otherBtn.nextElementSibling) otherBtn.nextElementSibling.hidden = true;
+      }
+    });
+
+    btn.setAttribute('aria-expanded', String(!expanded));
+    if (answer) answer.hidden = expanded;
+  });
+});
+</script>

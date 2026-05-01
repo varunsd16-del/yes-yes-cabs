@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_astro/
+Disallow: /node_modules/
+Disallow: /build/
+Disallow: /temp/
+
+Sitemap: https://yesyescabs.com/sitemap-index.xml

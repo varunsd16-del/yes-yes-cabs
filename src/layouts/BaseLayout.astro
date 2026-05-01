@@ -1,0 +1,105 @@
+---
+import SEOHead from '../components/SEOHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import Chatbot from '../components/Chatbot.astro';
+import { ViewTransitions } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  canonical?: string;
+  schema?: object;
+  serviceSchema?: object;
+  ogImage?: string;
+  ogImageAlt?: string;
+  type?: 'website' | 'article' | 'product' | 'service';
+  waLabel?: string;
+  preloadImage?: {
+    src: string;
+    srcset?: string;
+    sizes?: string;
+  };
+}
+
+const { 
+  title, 
+  description, 
+  keywords, 
+  canonical, 
+  schema, 
+  serviceSchema,
+  ogImage, 
+  ogImageAlt,
+  type,
+  preloadImage, 
+  waLabel 
+} = Astro.props;
+
+// Auto-detect packages page for the special label
+const finalWaLabel = waLabel;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <SEOHead
+      title={title}
+      description={description}
+      keywords={keywords}
+      canonical={canonical}
+      schema={schema}
+      serviceSchema={serviceSchema}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      type={type}
+    />
+    {preloadImage && (
+      <link 
+        rel="preload" 
+        as="image" 
+        href={preloadImage.src} 
+        imagesrcset={preloadImage.srcset} 
+        imagesizes={preloadImage.sizes}
+      />
+    )}
+    <ViewTransitions />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat label={finalWaLabel} />
+    <Chatbot />
+    <script>
+      function initScrollReveal() {
+        const sections = document.querySelectorAll('section');
+        sections.forEach(el => el.classList.add('reveal'));
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target); // animate once only
+              }
+            });
+          },
+          { threshold: 0.1 } // trigger when 10% is visible
+        );
+
+        sections.forEach(el => observer.observe(el));
+      }
+
+      // Run on first load
+      initScrollReveal();
+      // Re-run after Astro page transitions
+      document.addEventListener('astro:page-load', initScrollReveal);
+    </script>
+  </body>
+</html>

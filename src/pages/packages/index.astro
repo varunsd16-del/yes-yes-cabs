@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookingForm from '../../components/BookingForm.astro';
+import { Image } from 'astro:assets';
+import imgNavagraha from '../../assets/images/packages/keezhperumpallam-kethu-temple-tour-from-trichy.webp';
+import imgRameswaram from '../../assets/images/packages/rameshwaram-temple-spiritual-tour-from-trichy.webp';
+import imgOoty from '../../assets/images/packages/ooty-hill-station-tour-from-trichy.webp';
+import imgKodaikanal from '../../assets/images/packages/kodaikanal-hill-station-tour-package-from-trichy.webp';
+import imgMadurai from '../../assets/images/packages/madurai-meenakshi-temple-tour-from-trichy.webp';
+import imgKanyakumari from '../../assets/images/packages/kanyakumari-sightseeing-tour-package-from-trichy.webp';
+import imgHeroBg from '../../assets/images/packages/ooty-hill-station-tour-from-trichy.webp';
+const heroBgSrc = imgHeroBg.src;
+
+const waLink = `https://wa.me/919894144500?text=Hi%20YES%20YES%20Cabs%2C%20I%20want%20to%20inquire%20about%20a%20tour%20package`;
+
+// MASTER DATA: One place to update everything. 
+// The 'slug' MUST match what you have in [package].astro
+const allPackages = [
+  {
+    name: '9 Navagraha Temples Tour',
+    slug: 'navagraha-temples-tour',
+    category: 'Pilgrimage',
+    duration: '2 Days',
+    price: '₹6,500',
+    img: imgNavagraha,
+    alt: 'Navagraha Temples Tour from Trichy - YES YES Cabs',
+    desc: 'The complete circuit of all 9 planetary temples around Kumbakonam.'
+  },
+  {
+    name: 'Rameswaram Pilgrimage',
+    slug: 'rameswaram-pilgrimage-tour',
+    category: 'Sacred Heritage',
+    duration: '1-2 Days',
+    price: '₹5,500',
+    img: imgRameswaram,
+    alt: 'Rameswaram Pilgrimage Cab from Trichy - YES YES Cabs',
+    desc: 'Visit Ramanathaswamy Temple, Agnitheertham and the ghost town of Dhanushkodi.'
+  },
+  {
+    name: 'Ooty Hill Station',
+    slug: 'ooty-hill-station-tour',
+    category: 'Nature',
+    duration: '3 Days',
+    price: '₹7,000',
+    img: imgOoty,
+    alt: 'Ooty Hill Station Cab Package from Trichy - YES YES Cabs',
+    desc: 'Experience the Queen of Hills with tea estate visits and lake boating.'
+  },
+  {
+    name: 'Kodaikanal Princess Tour',
+    slug: 'kodaikanal-hill-station-tour',
+    category: 'Nature',
+    duration: '2 Days',
+    price: '₹6,000',
+    img: imgKodaikanal,
+    alt: 'Kodaikanal Hill Station Tour from Trichy - YES YES Cabs',
+    desc: 'Mist-covered valleys, star-shaped lakes, and pine forests.'
+  },
+  {
+    name: 'Madurai Meenakshi Tour',
+    slug: 'madurai-temple-tour',
+    category: 'Temple City',
+    duration: '1 Day',
+    price: '₹3,500',
+    img: imgMadurai,
+    alt: 'Madurai Temple Tour Cab from Trichy - YES YES Cabs',
+    desc: 'Explore the architectural wonder of Meenakshi Amman Temple.'
+  },
+  {
+    name: "Kanyakumari Land's End",
+    slug: 'kanyakumari-tour',
+    category: 'Coastal',
+    duration: '2 Days',
+    price: '₹8,500',
+    img: imgKanyakumari,
+    alt: 'Kanyakumari Tour from Trichy - YES YES Cabs',
+    desc: 'Confluence of three oceans and the famous Vivekananda Rock Memorial.'
+  }
+];
+
+const seoTitle = "Tour Packages from Trichy | Pilgrimage & Hill Station Cabs | YES YES Cabs";
+const seoDesc = "Explore Tamil Nadu with our premium cab packages from Trichy. Navagraha, Rameswaram, Ooty, and Madurai tours with fixed fares and expert drivers.";
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} canonical="/packages">
+
+  <style define:vars={{ heroBgSrc: `url(${heroBgSrc})` }}></style>
+
+  <section class="pkg-hero">
+    <div class="pkg-hero-overlay"></div>
+    <div class="container pkg-hero-content">
+      <nav class="breadcrumb"><a href="/">Home</a> › <span>Tour packages</span></nav>
+      <h1>Our Premium <em>Tour Packages</em></h1>
+      <p>Hand-picked destinations with fixed fares and reliable service from Trichy.</p>
+    </div>
+  </section>
+
+  <BookingForm />
+
+  <section class="section bg-light">
+    <div class="container">
+      <div class="grid-layout">
+        {allPackages.map(p => (
+          <a href={`/packages/${p.slug}`} class="pkg-card card">
+            <div class="pkg-img-wrap">
+              <Image src={p.img} alt={p.alt} width={600} height={220} loading="lazy" format="avif" quality={100} widths={[400, 800, 1200, 1600]} style="width:100%;height:100%;object-fit:cover;" />
+              <div class="pkg-category">{p.category}</div>
+              <div class="pkg-duration">{p.duration}</div>
+            </div>
+            <div class="pkg-body">
+              <div class="pkg-header">
+                <h3>{p.name}</h3>
+                <span class="pkg-price-tag">Starting {p.price}</span>
+              </div>
+              <p>{p.desc}</p>
+              <div class="pkg-footer">
+                <span class="btn-text">View Details →</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="container cta-content">
+      <h2>Don't see your destination?</h2>
+      <p>We provide custom itineraries to any city in South India. Get a quote in 5 minutes.</p>
+      <a href={waLink} class="wa-btn-large">Message on WhatsApp</a>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .pkg-hero { 
+    background: var(--heroBgSrc) center/cover;
+    padding: 80px 0 60px;
+    position: relative;
+    text-align: center;
+    color: white;
+  }
+  .pkg-hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
+  .pkg-hero-content { position: relative; z-index: 2; }
+  .pkg-hero h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; margin: 10px 0; }
+  .pkg-hero h1 em { color: #ffd84d; font-style: normal; }
+  .breadcrumb { font-size: 13px; opacity: 0.8; }
+
+  .bg-light { background: #f9fafb; }
+
+  /* THE GRID - Clean & Professional */
+  .grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+  }
+
+  .pkg-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pkg-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+  .pkg-img-wrap { position: relative; height: 220px; overflow: hidden; }
+  .pkg-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  
+  .pkg-category { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); color: white; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .pkg-duration { position: absolute; bottom: 15px; right: 15px; background: #c0161c; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+
+  .pkg-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+  .pkg-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 10px; }
+  .pkg-header h3 { font-size: 19px; font-weight: 700; color: #1a1a1a; margin: 0; line-height: 1.2; }
+  .pkg-price-tag { font-size: 12px; font-weight: 700; color: #c0161c; background: #fef2f2; padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+  
+  .pkg-body p { font-size: 14px; color: #6b7280; line-height: 1.6; margin-bottom: 20px; }
+
+  .pkg-footer { margin-top: auto; padding-top: 15px; border-top: 1px solid #eee; }
+  .btn-text { font-weight: 700; color: #c0161c; font-size: 14px; }
+
+  /* CTA STRIP */
+  .cta-strip { background: #c0161c; color: white; padding: 60px 0; text-align: center; }
+  .cta-content h2 { font-size: 32px; margin-bottom: 10px; }
+  .wa-btn-large { 
+    display: inline-block; 
+    background: #25D366; 
+    color: white; 
+    padding: 16px 40px; 
+    border-radius: 50px; 
+    font-weight: 800; 
+    text-decoration: none; 
+    margin-top: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  }
+
+  @media (max-width: 600px) {
+    .grid-layout { grid-template-columns: 1fr; }
+    .pkg-hero { padding: 50px 16px; }
+  }
+</style>

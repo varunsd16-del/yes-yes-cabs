@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Picture } from 'astro:assets';
+
+import imgSrirangam from '../assets/images/locations/srirangam-temple-trichy-taxi.webp';
+
+const phone = '+919894144500';
+const waLink = 'https://wa.me/919894144500';
+
+const faqs = [
+  { 
+    q: 'How do I book a cab in Trichy with Yes Yes Cabs?', 
+    a: 'Booking is simple: Fill out our online form with your pickup and destination details. Click "Confirm & Book on WhatsApp" to send your request directly to our team. We provide instant confirmation and driver details within 5 minutes.' 
+  },
+  { 
+    q: 'What are the cab fare rates at Yes Yes Cabs Trichy?', 
+    a: 'Our transparent pricing is as follows: Sedan at ₹12/km, SUV / Ertiga at ₹15/km, Toyota Innova at ₹18/km, and Tempo Traveller at ₹22/km. Please note that toll charges, parking, and driver batta are extra.' 
+  },
+  { 
+    q: 'Is Yes Yes Cabs available for Trichy Airport (TRZ) pickups?', 
+    a: 'Yes, we are specialists in Trichy Airport taxi services. We provide 24/7 pickup and drop services. Our drivers track your flight status to ensure they are waiting for you at the arrival terminal, even if your flight is delayed.' 
+  },
+  { 
+    q: 'Do you offer outstation cab services from Trichy?', 
+    a: 'Absolutely. we provide premium outstation taxi services from Trichy to Chennai, Madurai, Coimbatore, Bangalore, Pondicherry, and pilgrimage sites like Thanjavur, Kumbakonam, and Velankanni.' 
+  },
+  { 
+    q: 'Can I book a 12-seater Tempo Traveller in Trichy?', 
+    a: 'Yes, we have well-maintained 12-seater and 15-seater Tempo Travellers available for group tours, family functions, and corporate trips starting from ₹22/km.' 
+  },
+  { 
+    q: 'What are the payment options available?', 
+    a: 'For your convenience, we accept Cash, UPI (GPay, PhonePe, Paytm), and Online Transfers. You can pay the driver directly at the end of your trip.' 
+  },
+  { 
+    q: 'Are your cabs in Trichy air-conditioned?', 
+    a: 'Yes, all our vehicles—including Sedans, SUVs, and Tempo Travellers—are fully air-conditioned and regularly sanitized for a comfortable and safe journey.' 
+  },
+  { 
+    q: 'How early should I book my taxi?', 
+    a: 'While we handle last-minute bookings for local Trichy rides, we recommend booking at least 2 hours in advance for Airport transfers and 24 hours in advance for outstation trips to ensure vehicle availability.' 
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+};
+---
+
+<BaseLayout
+  title="FAQ - Best Cab Service in Trichy | Yes Yes Cabs Taxi Rates"
+  description="Find answers to frequent questions about taxi services in Trichy. Check rates for Sedan (₹12/km), SUV (₹15/km), and Tempo Traveller. 24/7 Trichy Airport Taxi & Outstation Cabs."
+  keywords="cab service in trichy, taxi service in trichy, trichy airport taxi fare, outstation cabs trichy, yes yes cabs trichy faq, tempo traveller trichy"
+  canonical="/faq"
+  schema={faqSchema}
+>
+  <div class="faq-hero">
+    <div class="container">
+      <span class="tag">Support Center</span>
+      <h1>Frequently Asked Questions</h1>
+      <p>Get instant answers about our <strong>Trichy Taxi Services</strong>, Pricing, and Booking Process.</p>
+    </div>
+  </div>
+
+  <section class="faq-section">
+    <div class="container grid-layout">
+      
+      <div class="faq-content">
+        <div class="faq-list">
+          {faqs.map((item, i) => (
+            <div class="faq-item">
+              <button class="faq-q" id={`faq-${i}`} aria-expanded="false" aria-controls={`faq-a-${i}`}>
+                <span>{item.q}</span>
+                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="faq-a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-${i}`} hidden>
+                <div class="faq-a-inner">
+                  <p>{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="faq-sidebar">
+        <div class="price-card">
+          <h3>Our Taxi Rates</h3>
+          <ul class="price-list">
+            <li><span>Sedan</span> <strong>₹12/km</strong></li>
+            <li><span>SUV / Ertiga</span> <strong>₹15/km</strong></li>
+            <li><span>Innova</span> <strong>₹18/km</strong></li>
+            <li><span>Tempo Traveller</span> <strong>₹22/km</strong></li>
+          </ul>
+          <p class="price-note">*Toll, Parking & Batta extra</p>
+          <a href="tel:+919894144500" class="btn-call">Call: +91 98941 44500</a>
+        </div>
+
+        <div class="local-seo-box">
+          <h4>Service Areas</h4>
+          <p>Trichy Junction, Airport (TRZ), Srirangam, Thillai Nagar, Woraiyur, NIT Trichy, and all surrounding areas.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- PREMIUM CTA STRIP (MATCHING INDEX) -->
+  <section class="cta-strip" aria-label="Book your cab now">
+    <div class="cta-bg">
+      <Picture src={imgSrirangam} alt="" aria-hidden="true" class="cta-bg-img" loading="lazy" width={1400} height={500} formats={['avif', 'webp']} quality={100} decoding="async" placeholder="blur" style={{ aspectRatio: '14 / 5' }} />
+      <div class="cta-bg-overlay"></div>
+    </div>
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <h2>Ready to book your trip?</h2>
+        <p>Confirm your booking in <span style="color:#ffe066">under 60 seconds</span> · No advance payment.</p>
+      </div>
+      <div class="cta-btns">
+        <a href={waLink} class="btn-wa" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.096.54 4.07 1.486 5.788L0 24l6.395-1.467A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.368l-.36-.214-3.724.854.87-3.638-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+          WhatsApp booking
+        </a>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  :root {
+    --red: #c0161c;
+    --dark: #1a1a1a;
+    --gray: #666;
+    --border: #eee;
+  }
+
+  .faq-hero { background: #fdf2f2; padding: 60px 0 40px; border-bottom: 1px solid var(--border); }
+  .faq-hero .tag { background: var(--red); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .faq-hero h1 { font-size: clamp(28px, 5vw, 42px); color: var(--dark); margin: 15px 0 10px; font-weight: 800; letter-spacing: -1px; }
+  .faq-hero p { font-size: 16px; color: var(--gray); max-width: 600px; }
+  .faq-hero strong { color: var(--red); }
+
+  .grid-layout { display: grid; grid-template-columns: 1fr 320px; gap: 40px; padding: 60px 0; }
+
+  .faq-list { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #fff; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-item:last-child { border-bottom: none; }
+
+  .faq-q {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 25px; background: none; border: none; cursor: pointer;
+    font-size: 16px; font-weight: 700; color: var(--dark); text-align: left; transition: 0.2s;
+  }
+  .faq-q:hover { background: #fafafa; color: var(--red); }
+  .faq-icon { transition: transform 0.3s; color: #ccc; }
+  .faq-q[aria-expanded="true"] { background: #fff; color: var(--red); }
+  .faq-q[aria-expanded="true"] .faq-icon { transform: rotate(180deg); color: var(--red); }
+
+  .faq-a-inner { padding: 0 25px 25px; }
+  .faq-a p { font-size: 15px; color: var(--gray); line-height: 1.6; }
+
+  /* Sidebar Styles */
+  .price-card { background: var(--dark); color: #fff; padding: 30px; border-radius: 20px; position: sticky; top: 20px; }
+  .price-card h3 { font-size: 20px; margin-bottom: 20px; color: #fff; }
+  .price-list { list-style: none; padding: 0; margin-bottom: 20px; }
+  .price-list li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #333; font-size: 14px; }
+  .price-list li strong { color: #25d366; font-size: 16px; }
+  .price-note { font-size: 11px; color: #888; margin-bottom: 20px; }
+  .btn-call { display: block; text-align: center; background: var(--red); color: #fff; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 700; }
+
+  .local-seo-box { margin-top: 20px; padding: 20px; border: 1px solid var(--border); border-radius: 16px; }
+  .local-seo-box h4 { font-size: 14px; margin-bottom: 10px; text-transform: uppercase; color: var(--dark); }
+  .local-seo-box p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+  /* Bottom CTA */
+  .cta-bottom { background: #fafafa; padding: 80px 0; text-align: center; border-top: 1px solid var(--border); }
+  .cta-bottom h2 { font-size: 32px; margin-bottom: 10px; color: var(--dark); }
+  .cta-bottom p { color: var(--gray); margin-bottom: 30px; }
+  .cta-btns { display: flex; gap: 15px; justify-content: center; }
+  .btn-primary { background: var(--red); color: #fff; padding: 15px 30px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  .btn-whatsapp { background: #25d366; color: #fff; padding: 15px 30px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+
+  /* PREMIUM CTA (INDEX MATCH) */
+  .cta-strip { position: relative; padding: 56px 0; overflow: hidden; background: var(--red); color: white; }
+  .cta-bg { position: absolute; inset: 0; }
+  .cta-bg-img { width: 100%; height: 100%; object-fit: cover; }
+  .cta-bg-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(192,22,28,0.97) 0%, rgba(120,10,15,0.95) 50%, rgba(60,5,8,0.92) 100%); }
+  .cta-inner { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+  .cta-text h2 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px; font-family: var(--font-head,sans-serif); }
+  .cta-text p { font-size: 14px; color: rgba(255,255,255,0.8); }
+  .cta-btns { display: flex; gap: 16px; }
+  .btn-wa { background: #25d366; color: white; padding: 12px 28px; border-radius: 50px; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 10px; transition: 0.3s; font-size: 14px; }
+  .btn-wa:hover { background: #128c7e; transform: translateY(-3px); }
+  .btn-call-outline { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.4); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: 50px; transition: 0.3s; text-decoration: none; }
+  .btn-call-outline:hover { background: rgba(255,255,255,0.28); transform: translateY(-3px); }
+
+  @media (max-width: 900px) {
+    .grid-layout { grid-template-columns: 1fr; gap: 40px; padding: 40px 20px; }
+    .faq-sidebar { order: 1; } /* Sidebar comes after FAQs on mobile */
+    .price-card { position: static; }
+    .faq-hero { padding: 40px 0 30px; }
+    .cta-inner { flex-direction: column; text-align: center; gap: 30px; }
+    .cta-btns { width: 100%; justify-content: center; }
+  }
+</style>
+
+<script>
+  function initFaq() {
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const answer = document.getElementById(btn.getAttribute('aria-controls') || '');
+        
+        // Close others
+        document.querySelectorAll('.faq-q').forEach(other => {
+          if (other !== btn) {
+            other.setAttribute('aria-expanded', 'false');
+            const otherAns = document.getElementById(other.getAttribute('aria-controls') || '');
+            if (otherAns) otherAns.hidden = true;
+          }
+        });
+
+        btn.setAttribute('aria-expanded', String(!expanded));
+        if (answer) answer.hidden = expanded;
+      });
+    });
+  }
+  
+  // Handle Astro page transitions
+  initFaq();
+  document.addEventListener('astro:after-swap', initFaq);
+</script>
